@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Тренажёр к экзамену по ОСиС (31 вопрос)</title>
+    <style>
+        :root {
+            --bg: #0d1017;
+            --surface: #161b26;
+            --surface-2: #1e2534;
+            --border: #2b3448;
+            --text: #eef2f9;
+            --text-muted: #93a0b8;
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, 0.16);
+            --accent-hover: #818cf8;
+            --green: #10b981;
+            --green-soft: rgba(16, 185, 129, 0.16);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.14);
+            --red: #ef4444;
+            --red-soft: rgba(239, 68, 68, 0.16);
+            --code-bg: #232b3d;
+        }
+        [data-theme="light"] {
+            --bg: #f3f5fa;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --border: #dfe5f0;
+            --text: #182030;
+            --text-muted: #606e85;
+            --accent: #4f46e5;
+            --accent-soft: rgba(79, 70, 229, 0.1);
+            --accent-hover: #4338ca;
+            --green: #059669;
+            --green-soft: rgba(5, 150, 105, 0.12);
+            --amber: #d97706;
+            --amber-soft: rgba(217, 119, 6, 0.1);
+            --red: #dc2626;
+            --red-soft: rgba(220, 38, 38, 0.1);
+            --code-bg: #eef2f7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            padding: 14px 12px calc(70px + env(safe-area-inset-bottom));
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container { max-width: 860px; margin: 0 auto; }
+
+        /* Banner shown ONLY when JS is disabled (iOS Quick Look) */
+        .no-js-banner {
+            background: var(--amber-soft);
+            border: 1px solid var(--amber);
+            color: var(--text);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 0.86rem;
+        }
+        .js-enabled .no-js-banner { display: none; }
+        .js-only { display: none; }
+        .js-enabled .js-only { display: block; }
+        .js-enabled .js-flex { display: flex; }
+
+        header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        h1 { font-size: 1.25rem; font-weight: 700; }
+        .subtitle { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+        button:active { transform: scale(0.98); }
+        button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Mode Tabs */
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--bg);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+        .mode-tab {
+            border: none;
+            background: transparent;
+            padding: 9px 6px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .mode-tab.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Progress */
+        .progress-wrap { margin-bottom: 12px; }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .progress-bar {
+            height: 8px;
+            background: var(--code-bg);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--green));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Topic filters */
+        .filters {
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            background: var(--bg);
+            font-weight: 500;
+        }
+
+        /* TLDR highlight box */
+        .tldr-box {
+            background: var(--amber-soft);
+            border-left: 3px solid var(--amber);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+        }
+        .tldr-label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--amber);
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* === VIEW 1: FLASHCARDS TRAINER === */
+        .trainer-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+        }
+        .trainer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .flashcard {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 16px;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .fc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+        .fc-question {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.42;
+            margin-bottom: 14px;
+        }
+        .fc-tap-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+        .fc-answer {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .flashcard.flipped .fc-answer { display: block; }
+        .flashcard.flipped .fc-tap-hint { display: none; }
+        .fc-full-toggle {
+            margin-top: 8px;
+            width: 100%;
+            text-align: center;
+            background: var(--bg);
+            font-size: 0.82rem;
+        }
+        .fc-full-text {
+            display: none;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .fc-full-text.open { display: block; }
+
+        .trainer-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .btn-again {
+            background: var(--red-soft);
+            border-color: var(--red);
+            color: var(--red);
+            padding: 13px 10px;
+            font-size: 0.92rem;
+            border-radius: 14px;
+        }
+        .btn-know {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
+            padding: 13px 10px;
+            font-size: 0.92rem;
+            border-radius: 14px;
+        }
+        .trainer-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 8px;
+        }
+        .trainer-nav button {
+            flex: 1;
+            background: var(--bg);
+            font-size: 0.8rem;
+        }
+
+        /* === VIEW 2: QUIZ === */
+        .quiz-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+        }
+        .quiz-q {
+            font-size: 1.04rem;
+            font-weight: 700;
+            margin: 10px 0 14px;
+            line-height: 1.4;
+        }
+        .quiz-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .quiz-opt {
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 13px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.38;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+        }
+        .quiz-opt.correct {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
+            font-weight: 600;
+        }
+        .quiz-opt.wrong {
+            background: var(--red-soft);
+            border-color: var(--red);
+            color: var(--red);
+        }
+        .quiz-exp {
+            display: none;
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            font-size: 0.88rem;
+        }
+        .quiz-exp.show { display: block; }
+        .quiz-next {
+            display: none;
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            font-size: 0.92rem;
+            border-radius: 13px;
+        }
+        .quiz-next.show { display: block; }
+
+        /* === VIEW 3: LIST === */
+        .search-box { margin-bottom: 12px; }
+        .search-box input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 16px;
+            outline: none;
+        }
+        .cards { display: flex; flex-direction: column; gap: 10px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .card.hidden { display: none; }
+        .card.learned,
+        .card:has(.learn-cb:checked) {
+            border-left: 4px solid var(--green);
+        }
+        .card-top { position: relative; }
+        .card-summary {
+            list-style: none;
+            padding: 14px 108px 14px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .card-summary::-webkit-details-marker { display: none; }
+        .q-num {
+            flex-shrink: 0;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 3px 8px;
+            border-radius: 8px;
+            margin-top: 1px;
+        }
+        .card.learned .q-num,
+        .card:has(.learn-cb:checked) .q-num {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+        .q-title-wrap { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+        .q-title { font-size: 0.94rem; font-weight: 600; line-height: 1.38; }
+        .q-tag { font-size: 0.72rem; color: var(--text-muted); }
+        .chevron {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            margin-top: 4px;
+            transition: transform 0.2s ease;
+        }
+        .card-details[open] .chevron { transform: rotate(180deg); color: var(--accent-hover); }
+        .learn-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 9px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            z-index: 2;
+            min-width: 88px;
+        }
+        .learn-cb { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+        .txt-yes { display: none; }
+        .learn-pill:has(.learn-cb:checked),
+        .card.learned .learn-pill {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
+        }
+        .learn-pill:has(.learn-cb:checked) .txt-no,
+        .card.learned .learn-pill .txt-no { display: none; }
+        .learn-pill:has(.learn-cb:checked) .txt-yes,
+        .card.learned .learn-pill .txt-yes { display: inline; }
+        .card-body {
+            padding: 14px 16px 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.91rem;
+        }
+        .card-body p, .fc-full-text p { margin-bottom: 8px; }
+        .card-body h4, .fc-full-text h4 { font-size: 0.88rem; color: var(--accent-hover); margin: 9px 0 4px; }
+        .card-body ul, .card-body ol, .fc-full-text ul, .fc-full-text ol { padding-left: 18px; margin-bottom: 8px; }
+        .card-body li, .fc-full-text li { margin-bottom: 4px; }
+        code {
+            background: var(--code-bg);
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.85em;
+            color: var(--accent-hover);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 0.83rem;
+            display: block;
+            overflow-x: auto;
+        }
+        th, td {
+            padding: 7px 9px;
+            text-align: left;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th { background: var(--code-bg); font-weight: 600; }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        /* When JS is disabled, force list view visible */
+        body:not(.js-enabled) #view-list { display: block; }
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px dashed var(--border);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="no-js-banner">
+        <strong>📱 Открыто во встроенном просмотре iPhone:</strong> здесь работают карточки с «Сутью» и отметки «Выучил». Чтобы включить <strong>Тренажёр карточек, Блиц-тест и Поиск</strong> — нажми <strong>«Поделиться» ⬆️ → «Открыть в Safari»</strong>.
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div>
+                <h1>Учим ОСиС — 31 вопрос</h1>
+                <div class="subtitle">Карточки с «Сутью», блиц-тесты и шпаргалка</div>
+            </div>
+            <div class="js-flex" style="gap: 6px; display: none;">
+                <button type="button" id="resetBtn">Сбросить</button>
+                <button type="button" id="themeBtn">Светлая</button>
+            </div>
+        </div>
+
+        <div class="js-only">
+            <div class="mode-tabs">
+                <button type="button" class="mode-tab active" data-view="trainer">🗂 Карточки</button>
+                <button type="button" class="mode-tab" data-view="quiz">⚡ Блиц-тест</button>
+                <button type="button" class="mode-tab" data-view="list">📖 Весь список</button>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span>Выучено вопросов</span>
+                    <span id="progressText">0 из 31 (0%)</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+
+            <div class="filters js-flex" id="filters" style="display: flex;">
+                <button type="button" class="filter-pill active" data-filter="unlearned">Учить (не выучено)</button>
+                <button type="button" class="filter-pill" data-filter="all">Все (31)</button>
+                <button type="button" class="filter-pill" data-filter="learned">Выучено</button>
+                <button type="button" class="filter-pill" data-filter="b1">1. База</button>
+                <button type="button" class="filter-pill" data-filter="b2">2. Интерфейсы</button>
+                <button type="button" class="filter-pill" data-filter="b3">3. Ядро</button>
+                <button type="button" class="filter-pill" data-filter="b4">4. Процессы</button>
+                <button type="button" class="filter-pill" data-filter="b5">5. Память и ФС</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- VIEW 1: FLASHCARDS TRAINER -->
+    <section class="view-section active" id="view-trainer">
+        <div class="trainer-box" id="trainerBox">
+            <div class="trainer-meta">
+                <span id="fcCounter">Карточка 1 из 31</span>
+                <span id="fcStatus">Ещё не выучен</span>
+            </div>
+            <div class="flashcard" id="flashcard">
+                <div>
+                    <div class="fc-badge" id="fcBadge">Вопрос №1 • База и загрузка</div>
+                    <div class="fc-question" id="fcQuestion"></div>
+                </div>
+                <div class="fc-tap-hint">👆 Нажми на карточку, чтобы вспомнить и проверить ответ</div>
+                <div class="fc-answer" id="fcAnswer">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (главное):</div>
+                        <div id="fcTldr"></div>
+                    </div>
+                    <button type="button" class="fc-full-toggle" id="fcFullToggle">Показать подробный ответ ▼</button>
+                    <div class="fc-full-text" id="fcFullText"></div>
+                </div>
+            </div>
+
+            <div class="trainer-actions">
+                <button type="button" class="btn-again" id="btnAgain">🔄 Не помню (повторить)</button>
+                <button type="button" class="btn-know" id="btnKnow">✅ Выучил</button>
+            </div>
+            <div class="trainer-nav">
+                <button type="button" id="btnPrevCard">← Назад</button>
+                <button type="button" id="btnShuffleCard">🔀 Перемешать</button>
+                <button type="button" id="btnNextCard">Пропустить →</button>
+            </div>
+        </div>
+        <div class="empty-state" id="trainerEmpty" style="display: none;">
+            🎉 Все вопросы в этом разделе отмечены как «Выучил»! Выбери фильтр «Все (31)» или нажми «Сбросить», чтобы прогнать заново.
+        </div>
+    </section>
+
+    <!-- VIEW 2: BLITZ QUIZ -->
+    <section class="view-section" id="view-quiz">
+        <div class="quiz-box" id="quizBox">
+            <div class="trainer-meta">
+                <span id="qzCounter">Тест 1 из 31</span>
+                <span id="qzScore">Верно: 0</span>
+            </div>
+            <div class="fc-badge" id="qzTopic">Тема №1</div>
+            <div class="quiz-q" id="qzQuestion"></div>
+            <div class="quiz-opts" id="qzOptions"></div>
+            <div class="quiz-exp" id="qzExp"></div>
+            <button type="button" class="quiz-next" id="qzNext">Следующий вопрос →</button>
+        </div>
+        <div class="empty-state" id="quizEmpty" style="display: none;">
+            Нет вопросов под выбранный фильтр. Переключи фильтр выше на «Все (31)».
+        </div>
+    </section>
+
+    <!-- VIEW 3: FULL LIST -->
+    <section class="view-section" id="view-list">
+        <div class="search-box js-only">
+            <input type="search" id="searchInput" placeholder="Поиск по вопросам, «Сути» и командам...">
+        </div>
+        <div style="margin-bottom: 10px;" class="js-only">
+            <button type="button" id="toggleAllBtn" style="width: 100%;">Развернуть все ответы</button>
+        </div>
+        <div class="cards" id="cardsContainer">
+            
+    <div class="card" data-num="1" data-block="b1">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№1</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Операционная система: определение, функции. Операционная система как ключевой компонент программного обеспечения компьютера.</span>
+                        <span class="q-tag">База и загрузка</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>ОС — это главный посредник между железом и программами. Её 3 задачи: делить ресурсы (CPU, ОЗУ, диск), давать программам удобные абстракции (файлы, окна, сокеты) и изолировать их друг от друга ради безопасности.</div>
+                    </div>
+                    <p><strong>Операционная система (ОС)</strong> — это комплекс системных программ, который управляет аппаратным обеспечением компьютера и выступает посредником между железом, прикладными программами и пользователем.</p>
+        <p>Без ОС каждой программе пришлось бы самостоятельно управлять процессором, оперативной памятью и контроллерами дисков. ОС делает из сложного набора микросхем удобную «виртуальную машину».</p>
+        <h4>Три главные функции ОС:</h4>
+        <ul>
+            <li><strong>Управление ресурсами:</strong> распределяет процессорное время, оперативную память и место на накопителях между конкурирующими программами.</li>
+            <li><strong>Предоставление абстракций (API):</strong> скрывает сложное железо за понятными объектами — файлами, папками, окнами, процессами и сетевыми сокетами.</li>
+            <li><strong>Безопасность и изоляция:</strong> разграничивает права пользователей и не даёт сбойной программе залезть в чужую память или уронить всю систему.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 1">
+                <input type="checkbox" class="learn-cb" data-num="1">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="2" data-block="b1">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№2</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Классификация операционных систем: критерии и характеристика каждой категории.</span>
+                        <span class="q-tag">База и загрузка</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>ОС делят по 4 признакам: числу пользователей (одно- / многопользовательские), числу задач (одно- / многозадачные), назначению (десктоп, сервер, мобильные, RTOS) и лицензии (закрытые проприетарные / Open Source).</div>
+                    </div>
+                    <table>
+            <thead>
+                <tr><th>Критерий</th><th>Категории и их особенности</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Число пользователей</strong></td><td><strong>Однопользовательские</strong> (обычные домашние ПК) и <strong>многопользовательские</strong> (Linux/Windows-серверы, где одновременно работают десятки сессий с разграничением прав).</td></tr>
+                <tr><td><strong>Число задач</strong></td><td><strong>Однозадачные</strong> (старый MS-DOS — выполняется одна программа) и <strong>многозадачные</strong> (современные ОС, где параллельно работают браузер, музыка и терминал).</td></tr>
+                <tr><td><strong>Назначение</strong></td><td><strong>Десктопные</strong> (Windows, macOS, Альт Рабочая станция), <strong>серверные</strong> (Альт Сервер, Ubuntu Server), <strong>мобильные</strong> (Android, iOS), <strong>встраиваемые и ОС реального времени (RTOS)</strong> для станков, автопилотов и медтехники.</td></tr>
+                <tr><td><strong>Тип лицензии</strong></td><td><strong>Проприетарные</strong> с закрытым исходным кодом (Windows, macOS) и <strong>открытые / Open Source</strong> (Linux, FreeBSD).</td></tr>
+            </tbody>
+        </table>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 2">
+                <input type="checkbox" class="learn-cb" data-num="2">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="3" data-block="b1">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№3</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Историческое развитие операционных систем: основные этапы, технологические и социальные факторы эволюции.</span>
+                        <span class="q-tag">База и загрузка</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>4 этапа: 1) Лампы (ОС нет, ввод с перфокарт) → 2) Транзисторы (пакетная обработка заданий пачками) → 3) Интегральные схемы (многозадачность и разделение времени, рождение UNIX) → 4) Микропроцессоры (ПК, GUI, Linux, смартфоны).</div>
+                    </div>
+                    <ol>
+            <li><strong>1-е поколение (1945–1955, вакуумные лампы):</strong> ОС не существовало. Программист сам сидел за пультом управления и вводил код с перфокарт.</li>
+            <li><strong>2-е поколение (1955–1965, транзисторы и пакетная обработка):</strong> машины стали надёжнее и дороже, простой процессора при ручной смене задач обходился слишком дорого. Появились первые ОС с <em>пакетной обработкой</em>: задания собирали в пачки на магнитной ленте и запускали друг за другом автоматически.</li>
+            <li><strong>3-е поколение (1965–1980, интегральные схемы и разделение времени):</strong> рост числа пользователей привёл к появлению многозадачности и режима разделения времени (Time-Sharing) — к одному мейнфрейму подключали десятки терминалов (рождение UNIX).</li>
+            <li><strong>4-е поколение (1980 — наши дни, микропроцессоры и массовый рынок):</strong> удешевление компьютеров сделало их массовыми. Появились графические интерфейсы (Windows, macOS), открытый Linux, мобильные ОС и облачная виртуализация.</li>
+        </ol>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 3">
+                <input type="checkbox" class="learn-cb" data-num="3">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="4" data-block="b1">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№4</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Специальные параметры загрузки: назначение и применение при настройке или восстановлении системы.</span>
+                        <span class="q-tag">База и загрузка</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Спецпараметры загрузки передаются ядру/загрузчику до старта ОС для ремонта или отладки: Safe Mode (минимум драйверов), rescue.target/single (консоль root без сети и графики), verbose (лог загрузки вместо заставки), LiveUSB.</div>
+                    </div>
+                    <p><strong>Специальные параметры загрузки</strong> — это флаги и режимы, которые передаются загрузчику или ядру до старта ОС, чтобы изменить её поведение при сбоях, отладке или обслуживании.</p>
+        <ul>
+            <li><strong>Безопасный режим (Safe Mode):</strong> грузит только базовые драйверы и минимум служб. Выручает, если кривой драйвер или программа вешают систему при старте.</li>
+            <li><strong>Однопользовательский режим / режим восстановления (<code>single</code>, <code>rescue.target</code>):</strong> запускает минимальную консоль под <code>root</code> без сети и графики для правки конфигов (например, <code>/etc/fstab</code>) или сброса забытого пароля.</li>
+            <li><strong>Подробный вывод и отладка (<code>verbose</code>, отключение <code>quiet splash</code>):</strong> убирает красивую заставку и выводит на экран лог запуска всех служб, чтобы увидеть, на каком именно шаге система зависает.</li>
+            <li><strong>Загрузка с внешнего носителя (LiveCD / LiveUSB):</strong> запуск ОС с флешки в оперативной памяти для лечения системы или спасения файлов с диска.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 4">
+                <input type="checkbox" class="learn-cb" data-num="4">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="5" data-block="b1">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№5</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Процесс загрузки операционной системы: этапы и ключевые компоненты.</span>
+                        <span class="q-tag">База и загрузка</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Цепочка запуска: 1) Питание и BIOS/UEFI (проверка железа POST) → 2) Поиск загрузочного диска (MBR/EFI) → 3) Загрузчик (GRUB / Windows Boot Manager) → 4) Ядро + initramfs → 5) Система инициализации (systemd) и службы.</div>
+                    </div>
+                    <ol>
+            <li><strong>Включение и POST (Power-On Self-Test):</strong> прошивка материнской платы (BIOS или UEFI) проверяет исправность процессора, ОЗУ, видеокарты и контроллеров.</li>
+            <li><strong>Поиск загрузочного устройства:</strong> BIOS/UEFI ищет носитель с загрузчиком (через сектор MBR в старых системах или раздел EFI в новых).</li>
+            <li><strong>Загрузчик (Bootloader — GRUB в Linux, Windows Boot Manager):</strong> при необходимости показывает меню выбора ОС и загружает образ ядра в оперативную память.</li>
+            <li><strong>Инициализация ядра и <code>initramfs</code>:</strong> ядро распаковывается в ОЗУ, подгружает временный образ <code>initramfs</code> с базовыми драйверами дисков и монтирует корневую файловую систему <code>/</code>.</li>
+            <li><strong>Система инициализации (<code>systemd</code> в Linux, <code>smss.exe</code>/<code>wininit</code> в Windows):</strong> запускает фоновые службы (сеть, звук, SSH), поднимает графическую оболочку и экран входа в систему.</li>
+        </ol>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 5">
+                <input type="checkbox" class="learn-cb" data-num="5">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="6" data-block="b1">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№6</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Режимы запуска операционной системы: типы, характеристики и сценарии использования.</span>
+                        <span class="q-tag">База и загрузка</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>В systemd режимы называются targets: graphical.target (рабочий стол с графикой), multi-user.target (серверный режим: сеть и службы есть, графики нет), rescue.target (ремонт под root), emergency.target (аварийный, корень только для чтения).</div>
+                    </div>
+                    <p>В современных дистрибутивах Linux (включая ОС «Альт») режимы запуска называются целями <code>systemd</code> (<strong>targets</strong>):</p>
+        <table>
+            <thead>
+                <tr><th>Режим / Target</th><th>Что запускается</th><th>Когда используется</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Графический режим</strong><br><code>graphical.target</code></td><td>Все службы, сеть и графический рабочий стол</td><td>Обычная повседневная работа на рабочей станции</td></tr>
+                <tr><td><strong>Многопользовательский текстовый</strong><br><code>multi-user.target</code></td><td>Сеть и все фоновые службы, но только консоль без графики</td><td>Серверы (экономит ОЗУ и CPU, не тратя ресурсы на графику)</td></tr>
+                <tr><td><strong>Режим восстановления</strong><br><code>rescue.target</code> / Safe Mode</td><td>Минимальная система, корневая ФС и консоль <code>root</code></td><td>Ремонт системы, откат обновлений, исправление ошибок монтирования</td></tr>
+                <tr><td><strong>Аварийный режим</strong><br><code>emergency.target</code></td><td>Только ядро и корень <code>/</code> в режиме «только чтение»</td><td>Критические сбои, когда даже <code>rescue.target</code> не грузится</td></tr>
+            </tbody>
+        </table>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 6">
+                <input type="checkbox" class="learn-cb" data-num="6">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="7" data-block="b2">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№7</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Типы пользовательских интерфейсов в ОС: сравнение по удобству, функциональности и области применения.</span>
+                        <span class="q-tag">Интерфейсы и драйверы</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>4 типа: CLI (командная строка — минимум ресурсов, максимум гибкости и скриптов), GUI (окна и мышь — удобно новичкам, ест много ОЗУ/GPU), TUI (меню в консоли типа nano/mc), NUI (тачскрин и голос на смартфонах).</div>
+                    </div>
+                    <p>Основные виды: <strong>CLI</strong> (командная строка), <strong>GUI</strong> (графический интерфейс с окнами — WIMP), <strong>TUI</strong> (псевдографические меню в консоли вроде <code>mc</code> или <code>nano</code>) и <strong>NUI</strong> (сенсорный и голосовой интерфейс).</p>
+        <table>
+            <thead>
+                <tr><th>Критерий</th><th>CLI (Командная строка)</th><th>GUI (Графический)</th><th>NUI (Сенсорный / голосовой)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Удобство</strong></td><td>Высокий порог входа, нужно знать команды и ключи</td><td>Максимально нагляден и интуитивно понятен</td><td>Интуитивен для простых действий, не нужна клавиатура</td></tr>
+                <tr><td><strong>Функциональность</strong></td><td>Полная: тонкая настройка, скрипты, конвейеры (<code>|</code>)</td><td>Ограничена кнопками, которые вынес разработчик</td><td>Базовая: неудобно писать код и править конфиги</td></tr>
+                <tr><td><strong>Ресурсы и применение</strong></td><td>Почти не ест ОЗУ. Серверы, DevOps, администрирование</td><td>Требует ОЗУ и GPU. Обычные ПК, монтаж, дизайн, игры</td><td>Смартфоны, планшеты, терминалы, умные колонки</td></tr>
+            </tbody>
+        </table>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 7">
+                <input type="checkbox" class="learn-cb" data-num="7">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="8" data-block="b2">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№8</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Приглашение операционной системы: формирование, виды и роль в пользовательской работе.</span>
+                        <span class="q-tag">Интерфейсы и драйверы</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Приглашение (например, [user@host ~]$) показывает готовность терминала к вводу. Формируется через переменную PS1 (в Linux) или PROMPT (в Windows): видно имя юзера, хост, папку и права ($ — обычный юзер, # — root).</div>
+                    </div>
+                    <p><strong>Приглашение ОС (Command Prompt)</strong> — это строка символов в терминале (например, <code>[user@host-182 ~]$ </code>), которой командная оболочка показывает готовность принимать команды.</p>
+        <ul>
+            <li><strong>Как формируется:</strong> задаётся переменными окружения — <code>PS1</code> в Linux (Bash) и <code>PROMPT</code> в Windows. В шаблон подставляются имя пользователя (<code>\u</code>), имя хоста (<code>\h</code>), текущая папка (<code>\w</code>, где <code>~</code> — домашний каталог) и символ прав: <code>$</code> — обычный пользователь, <code>#</code> — суперпользователь <code>root</code>.</li>
+            <li><strong>Виды приглашений:</strong>
+                <ul>
+                    <li><em>Основное (<code>PS1</code>):</em> обычное ожидание команды.</li>
+                    <li><em>Вторичное (<code>PS2</code>, обычно <code>&gt; </code>):</em> появляется при незавершённом вводе (не закрыта кавычка или строка перенесена через <code>\</code>).</li>
+                    <li><em>Приглашения программ:</em> внутри интерактивных утилит (<code>Команда (m для справки):</code> в <code>fdisk</code> или <code>&gt;&gt;&gt;</code> в Python).</li>
+                </ul>
+            </li>
+            <li><strong>Роль в работе:</strong> даёт мгновенный контекст — видно, на каком сервере ты находишься, в какой директории лежат файлы и не работаешь ли ты под <code>root</code>.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 8">
+                <input type="checkbox" class="learn-cb" data-num="8">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="9" data-block="b2">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№9</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Утилиты операционных систем: определение, классификация по назначению и примеры.</span>
+                        <span class="q-tag">Интерфейсы и драйверы</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Утилиты — вспомогательные системные программы для обслуживания ОС и железа (в отличие от прикладных игр и браузеров). Делятся на файловые (ls, grep, tar), дисковые (fdisk, mkfs, mdadm), процессные (ps, top, systemctl) и сетевые (ip, ping, ssh).</div>
+                    </div>
+                    <p><strong>Утилиты</strong> — это вспомогательные системные программы, которые расширяют возможности ОС и служат для настройки, диагностики, обслуживания системы и работы с железом (в отличие от прикладных программ вроде браузера или редактора).</p>
+        <ul>
+            <li><strong>Управление файлами и поиск:</strong> <code>ls</code>, <code>cp</code>, <code>find</code>, <code>grep</code>, архиваторы <code>tar</code>, Проводник.</li>
+            <li><strong>Работа с дисками и ФС:</strong> разметка, форматирование, проверка и сборка массивов — <code>fdisk</code>, <code>mkfs.ext4</code>, <code>fsck</code>, <code>mount</code>, <code>lvcreate</code>, <code>mdadm</code>, Управление дисками в Windows.</li>
+            <li><strong>Мониторинг и службы:</strong> <code>ps</code>, <code>top</code>, <code>htop</code>, <code>systemctl</code>, <code>journalctl</code>, Диспетчер задач.</li>
+            <li><strong>Сетевые утилиты:</strong> <code>ip</code>, <code>ping</code>, <code>nslookup</code>, <code>iptables</code>, <code>ssh</code>, <code>ss</code>.</li>
+            <li><strong>Резервное копирование:</strong> <code>rsync</code>, <code>dd</code>, утилиты создания снимков системы.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 9">
+                <input type="checkbox" class="learn-cb" data-num="9">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="10" data-block="b2">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№10</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Драйвер устройства: определение и механизм взаимодействия с операционной системой.</span>
+                        <span class="q-tag">Интерфейсы и драйверы</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Драйвер — программа-переводчик между ядром ОС и конкретной железкой. Схема: программа делает системный вызов ядру → ядро обращается к драйверу → драйвер пишет в контроллер устройства → железка отвечает аппаратным прерыванием (IRQ).</div>
+                    </div>
+                    <p><strong>Драйвер</strong> — это системная программа-переводчик, через которую ядро ОС управляет конкретным оборудованием (видеокартой, сетевым адаптером, накопителем). Ядро работает через унифицированный интерфейс, а драйвер переводит запросы на язык конкретного чипа.</p>
+        <h4>Механизм взаимодействия (по шагам):</h4>
+        <ol>
+            <li>Программа (например, браузер) обращается к ядру ОС через <strong>системный вызов (System Call)</strong>.</li>
+            <li>Ядро определяет нужное устройство и передаёт запрос его драйверу (обычно работает в режиме ядра, в Linux оформляется как загружаемый модуль <code>.ko</code>).</li>
+            <li>Драйвер записывает низкоуровневые команды в регистры контроллера устройства или выделенную память (MMIO).</li>
+            <li>Когда железка выполнила операцию, она посылает процессору сигнал — <strong>аппаратное прерывание (IRQ)</strong>.</li>
+            <li>Процессор вызывает обработчик прерываний в драйвере, тот забирает готовые данные из буфера устройства и через ядро возвращает их программе.</li>
+        </ol>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 10">
+                <input type="checkbox" class="learn-cb" data-num="10">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="11" data-block="b3">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№11</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Компоненты ядра операционной системы и вспомогательные модули.</span>
+                        <span class="q-tag">Ядро и архитектура</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Ядро — сердце ОС в ОЗУ. Его части: планировщик CPU, менеджер памяти, подсистема ввода-вывода, VFS (файлы), сетевой стек и безопасность. Модули ядра (LKM, .ko) — подключаемые на лету драйверы и ФС без перезагрузки ПК.</div>
+                    </div>
+                    <p><strong>Ядро (Kernel)</strong> — центральная часть ОС, которая постоянно находится в оперативной памяти и напрямую управляет аппаратурой.</p>
+        <h4>Основные подсистемы ядра:</h4>
+        <ul>
+            <li><strong>Планировщик задач (Scheduler):</strong> распределяет процессорное время между процессами и потоками.</li>
+            <li><strong>Менеджер памяти (Memory Manager):</strong> выделяет ОЗУ, изолирует память процессов и управляет виртуальной памятью (<code>swap</code>).</li>
+            <li><strong>Подсистема ввода-вывода (I/O):</strong> организует обмен данными с дисками и периферией.</li>
+            <li><strong>Виртуальная файловая система (VFS):</strong> даёт единый интерфейс работы с файлами поверх разных ФС (<code>ext4</code>, <code>NTFS</code>, <code>NFS</code>).</li>
+            <li><strong>Сетевой стек:</strong> реализует сетевые протоколы (TCP/IP) и сокеты.</li>
+            <li><strong>IPC и подсистема безопасности:</strong> обмен данными между процессами и проверка прав доступа.</li>
+        </ul>
+        <p><strong>Вспомогательные модули ядра (LKM — Loadable Kernel Modules):</strong> отдельные компоненты (<code>.ko</code> в Linux, <code>.sys</code> в Windows), которые можно динамически загружать в работающее ядро (<code>modprobe</code>) и выгружать без перезагрузки ПК. Обычно это драйверы и редкие файловые системы.</p>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 11">
+                <input type="checkbox" class="learn-cb" data-num="11">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="12" data-block="b3">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№12</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Привилегированный режим ядра: причины использования, риски и преимущества.</span>
+                        <span class="q-tag">Ядро и архитектура</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>CPU делит код на Kernel Mode (Ring 0 — полный доступ к железу, здесь живёт ядро) и User Mode (Ring 3 — песочница для программ, доступ к железу только через системные вызовы). Плюс: защита и стабильность. Минус: баг драйвера в Ring 0 валит всю ОС (BSOD / Kernel Panic).</div>
+                    </div>
+                    <p>Процессор делит выполнение кода на <strong>режим ядра (Kernel Mode, Ring 0)</strong> с полным доступом к железу и всей памяти, и <strong>пользовательский режим (User Mode, Ring 3)</strong> — изолированную среду для обычных программ, где обращение к ресурсам идёт только через системные вызовы.</p>
+        <ul>
+            <li><strong>Причины использования:</strong> защита системы от случайных ошибок прикладных программ и от вредоносного кода, который иначе мог бы напрямую перезаписать чужую память или остановить процессор.</li>
+            <li><strong>Преимущества:</strong>
+                <ul>
+                    <li><em>Надёжность:</em> зависание или падение браузера в User Mode не обрушивает всю ОС.</li>
+                    <li><em>Безопасность:</em> жёсткая изоляция памяти и контроль прав доступа на уровне ядра.</li>
+                </ul>
+            </li>
+            <li><strong>Риски и недостатки:</strong>
+                <ul>
+                    <li><em>Критичность ошибок:</em> баг в коде ядра или кривого драйвера в Ring 0 валит всю систему (BSOD в Windows или Kernel Panic в Linux).</li>
+                    <li><em>Накладные расходы:</em> каждое переключение между User Mode и Kernel Mode при системном вызове тратит такты процессора.</li>
+                </ul>
+            </li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 12">
+                <input type="checkbox" class="learn-cb" data-num="12">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="13" data-block="b3">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№13</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Типы ядер операционных систем: сравнение и характерные особенности.</span>
+                        <span class="q-tag">Ядро и архитектура</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>3 типа ядер: Монолитное (всё в Kernel Mode — очень быстро, но баг драйвера роняет ОС; пример: Linux), Микроядро (в ядре только память и IPC, драйверы в User Mode — супернадёжно, но медленнее; QNX), Гибридное (компромисс; Windows NT, macOS XNU).</div>
+                    </div>
+                    <table>
+            <thead>
+                <tr><th>Тип ядра</th><th>Устройство</th><th>Плюсы</th><th>Минусы</th><th>Примеры</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Монолитное</strong></td><td>Все службы (память, ФС, сеть, драйверы) работают единым блоком в Kernel Mode</td><td>Максимальная скорость за счёт прямых вызовов функций</td><td>Сбой в одном драйвере может уронить всю систему</td><td>Классический UNIX, <strong>Linux</strong> (модульный монолит)</td></tr>
+                <tr><td><strong>Микроядро</strong></td><td>В Kernel Mode только минимум (память, IPC, базовый планировщик); драйверы и ФС вынесены в User Mode</td><td>Высокая отказоустойчивость: упавший драйвер просто перезапускается</td><td>Ниже скорость из-за постоянной пересылки сообщений (IPC)</td><td>MINIX 3, <strong>QNX</strong></td></tr>
+                <tr><td><strong>Гибридное</strong></td><td>Модульная структура как у микроядра, но драйверы и важные службы оставлены в Kernel Mode ради скорости</td><td>Баланс производительности и модульности</td><td>Ошибка драйвера в режиме ядра всё так же вызывает BSOD</td><td><strong>Windows NT</strong> (Windows 10/11), <strong>XNU</strong> (macOS)</td></tr>
+            </tbody>
+        </table>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 13">
+                <input type="checkbox" class="learn-cb" data-num="13">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="14" data-block="b3">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№14</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Основные принципы проектирования современных операционных систем и их обоснование.</span>
+                        <span class="q-tag">Ядро и архитектура</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>5 принципов проектирования ОС: 1) Модульность (независимые блоки), 2) Изоляция и минимум привилегий (безопасность), 3) Портируемость (код на C/Rust + слой HAL под разное железо), 4) Виртуализация ресурсов, 5) Стандарты (POSIX).</div>
+                    </div>
+                    <ol>
+            <li><strong>Модульность:</strong> разделение ОС на независимые компоненты с чёткими интерфейсами, чтобы можно было обновлять драйверы или сетевой стек, не переписывая всю систему.</li>
+            <li><strong>Изоляция и принцип наименьших привилегий:</strong> процессы и пользователи получают только необходимый минимум прав и памяти — это локализует сбои и защищает от атак.</li>
+            <li><strong>Портируемость (переносимость):</strong> основной код ОС пишется на языках высокого уровня (C, C++, Rust), а аппаратно-зависимый код выделен в отдельный слой (HAL). Это позволяет запускать одну ОС на разных архитектурах (x86, ARM).</li>
+            <li><strong>Виртуализация ресурсов:</strong> создание для каждой программы иллюзии монопольного владения процессором и памятью.</li>
+            <li><strong>Стандартизация (например, POSIX):</strong> единые программные интерфейсы обеспечивают совместимость и перенос программ между разными версиями и семействами ОС.</li>
+        </ol>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 14">
+                <input type="checkbox" class="learn-cb" data-num="14">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="15" data-block="b3">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№15</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Управление ресурсами компьютера: функции операционной системы и примеры их реализации.</span>
+                        <span class="q-tag">Ядро и архитектура</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>ОС управляет 4 ресурсами: CPU (вытесняющее планирование по квантам времени), RAM (страничная виртуальная память и swap), Диском (ФС ext4/NTFS, кэш, права, LVM) и Вводом-выводом (очереди печати — спулинг, буферизация флешек).</div>
+                    </div>
+                    <ul>
+            <li><strong>Процессорное время (CPU):</strong> распределение вычислительной мощности между задачами. <em>Пример:</em> вытесняющая многозадачность — планировщик (CFS/EEVDF в Linux) каждые несколько миллисекунд переключает ядра между задачами, чтобы интерфейс не зависал.</li>
+            <li><strong>Оперативная память (RAM):</strong> выделение, защита границ и освобождение памяти. <em>Пример:</em> страничная виртуальная память и механизм подкачки (<code>swap</code> / <code>zram</code>).</li>
+            <li><strong>Дисковое пространство:</strong> структурирование и защита данных на носителях. <em>Пример:</em> файловые системы (<code>ext4</code>, <code>NTFS</code>), кэширование чтения/записи в ОЗУ, логические тома (LVM) и разграничение прав (<code>chmod</code>).</li>
+            <li><strong>Устройства ввода-вывода (I/O):</strong> организация очередей и буферизации. <em>Пример:</em> спулинг печати (очередь документов на принтер) и кэш записи на USB-накопители.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 15">
+                <input type="checkbox" class="learn-cb" data-num="15">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="16" data-block="b3">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№16</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Уровни абстракции в операционных системах: роль в упрощении взаимодействия программного обеспечения и аппаратуры.</span>
+                        <span class="q-tag">Ядро и архитектура</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Слои абстракции прячут сложное железо за простыми объектами. Снизу вверх: Железо → HAL и драйверы → Ядро (превращает такты в процессы, секторы в файлы, чипы в виртуальную память) → Системные вызовы (API) → Приложения.</div>
+                    </div>
+                    <p><strong>Абстракция</strong> скрывает сложные физические детали работы оборудования за простыми программными сущностями. Архитектура строится послойно (снизу вверх):</p>
+        <ol>
+            <li><strong>Аппаратный уровень (Hardware):</strong> транзисторы, регистры процессора, секторы диска, контроллеры.</li>
+            <li><strong>Уровень HAL и драйверов:</strong> сглаживает отличия между конкретными моделями устройств разных производителей.</li>
+            <li><strong>Ядро ОС (Kernel):</strong> преобразует железо в абстракции — <em>процессы/потоки</em> вместо тактов CPU, <em>виртуальную память</em> вместо микросхем RAM, <em>файлы</em> вместо секторов диска.</li>
+            <li><strong>Системные вызовы и API (POSIX, Win32 API):</strong> стандартные функции вроде <code>open()</code>, <code>read()</code>, <code>write()</code>.</li>
+            <li><strong>Прикладной уровень (User Space):</strong> программы пользователя.</li>
+        </ol>
+        <p><strong>Роль:</strong> прикладному программисту не нужно знать модель SSD или сетевой карты пользователя — программа вызывает стандартную функцию ОС, а нижние слои сами выполняют нужные аппаратные команды.</p>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 16">
+                <input type="checkbox" class="learn-cb" data-num="16">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="17" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№17</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Процесс и поток: определения, различия и взаимосвязь.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Процесс — запущенная программа со своей изолированной памятью и ресурсами («контейнер»). Поток (Thread) — единица выполнения кода внутри процесса («рабочий»). Потоки одного процесса делят общую память, но у каждого свой стек и регистры.</div>
+                    </div>
+                    <p><strong>Процесс</strong> — это запущенный экземпляр программы со своим изолированным адресным пространством и системными ресурсами (PID, открытые файлы, сокеты). <strong>Поток (Thread)</strong> — это наименьшая единица выполнения инструкций внутри процесса.</p>
+        <p><strong>Взаимосвязь:</strong> процесс — это «контейнер» ресурсов, а поток — «исполнитель» кода внутри него. В каждом процессе есть минимум один главный поток, но их может быть много.</p>
+        <table>
+            <thead>
+                <tr><th>Параметр</th><th>Процесс</th><th>Поток (Thread)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Память</strong></td><td>Полностью изолирована от других процессов</td><td>Общая память (код, куча, глобальные переменные) в рамках одного процесса</td></tr>
+                <tr><td><strong>Создание и переключение</strong></td><td>Медленно и ресурсоёмко (новые таблицы страниц)</td><td>Быстро и дёшево (меняются только регистры и стек)</td></tr>
+                <tr><td><strong>Обмен данными</strong></td><td>Через механизмы ОС (IPC: каналы, сокеты, shared memory)</td><td>Напрямую через общие переменные в памяти</td></tr>
+                <tr><td><strong>Надёжность</strong></td><td>Падение одного процесса не затрагивает другие</td><td>Ошибка памяти в одном потоке роняет весь процесс</td></tr>
+            </tbody>
+        </table>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 17">
+                <input type="checkbox" class="learn-cb" data-num="17">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="18" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№18</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Поток: модель и преимущества по сравнению с процессами.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>У каждого потока своё: счётчик команд (PC), регистры CPU, стек (Stack) и состояние. Плюсы перед процессами: мгновенное создание и переключение, быстрый обмен через общую память, реальная работа на нескольких ядрах CPU одновременно.</div>
+                    </div>
+                    <p><strong>Модель потока:</strong> все потоки одного процесса совместно используют сегмент кода, данные (кучу) и дескрипторы открытых файлов, но каждый поток имеет собственный минимальный контекст для независимого выполнения:</p>
+        <ul>
+            <li><strong>счётчик команд (Program Counter)</strong> — адрес текущей инструкции;</li>
+            <li><strong>набор регистров процессора</strong>;</li>
+            <li><strong>собственный стек (Stack)</strong> — для хранения локальных переменных и цепочки вызовов функций;</li>
+            <li><strong>состояние выполнения</strong> (выполняется, готов, заблокирован).</li>
+        </ul>
+        <h4>Преимущества потоков перед процессами:</h4>
+        <ol>
+            <li><strong>Минимальные накладные расходы</strong> на создание, завершение и переключение контекста.</li>
+            <li><strong>Быстрый обмен информацией</strong> без участия ядра ОС через общую память процесса.</li>
+            <li><strong>Эффективное использование многоядерных процессоров:</strong> одно приложение может параллельно выполнять интерфейс, сетевые запросы и вычисления на разных ядрах.</li>
+        </ol>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 18">
+                <input type="checkbox" class="learn-cb" data-num="18">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="19" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№19</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Состояния потока и переходы между ними: причины и механизмы.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>5 состояний потока: New (создан) → Ready (ждёт ядро CPU в очереди) → Running (выполняется на CPU) → Blocked (ждёт диск/сеть/мьютекс) → Terminated (завершён). С CPU снимают либо по таймеру (вытеснение в Ready), либо при ожидании I/O (в Blocked).</div>
+                    </div>
+                    <p>Жизненный цикл потока включает 5 основных состояний:</p>
+        <ol>
+            <li><strong>Новый (New):</strong> поток создаётся, выделяются его структуры в ядре.</li>
+            <li><strong>Готов к выполнению (Ready):</strong> все ресурсы готовы, поток стоит в очереди и ждёт свободное ядро CPU.</li>
+            <li><strong>Выполняется (Running):</strong> инструкции потока исполняются на процессоре.</li>
+            <li><strong>Ожидание / Блокировка (Blocked / Waiting):</strong> поток приостановлен, так как ждёт внешнее событие (чтение с диска, ответ по сети, освобождение мьютекса).</li>
+            <li><strong>Завершён (Terminated):</strong> выполнение окончено, ресурсы освобождаются.</li>
+        </ol>
+        <h4>Ключевые переходы и механизмы:</h4>
+        <ul>
+            <li><code>Running → Ready</code> (<strong>вытеснение</strong>): истёк квант времени по сигналу аппаратного таймера или появился более приоритетный поток.</li>
+            <li><code>Running → Blocked</code> (<strong>блокировка</strong>): поток вызвал операцию ввода-вывода или попытался захватить занятый ресурс; ядро снимает его с CPU.</li>
+            <li><code>Blocked → Ready</code> (<strong>пробуждение</strong>): устройство завершило работу и отправило процессору <strong>аппаратное прерывание (IRQ)</strong>; ядро возвращает поток в очередь готовых.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 19">
+                <input type="checkbox" class="learn-cb" data-num="19">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="20" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№20</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Взаимодействие процессов: механизмы обмена данными и синхронизации.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Процессы изолированы, поэтому общаются через механизмы IPC: Каналы (Pipes, | в консоли), Разделяемая память (Shared Memory — самый быстрый способ), Очереди сообщений, Сокеты (сетевые и локальные) и Сигналы (Ctrl+C → SIGINT).</div>
+                    </div>
+                    <p>Поскольку процессы изолированы в памяти, для обмена данными между ними ядро ОС предоставляет механизмы <strong>IPC (Inter-Process Communication)</strong>:</p>
+        <ul>
+            <li><strong>Каналы (Pipes):</strong> неименованные (<code>|</code> в командной строке, например <code>ps -ef | grep sshd</code> — только для родственных процессов) и именованные (FIFO-файлы — для любых процессов).</li>
+            <li><strong>Разделяемая память (Shared Memory):</strong> один участок физической ОЗУ подключается в адресное пространство нескольких процессов. Самый быстрый способ обмена, но требует синхронизации.</li>
+            <li><strong>Очереди сообщений (Message Queues):</strong> обмен структурированными сообщениями через буфер, управляемый ядром.</li>
+            <li><strong>Сокеты (Sockets):</strong> обмен данными между процессами как по сети (TCP/UDP), так и локально внутри одной машины (UNIX-сокеты).</li>
+            <li><strong>Сигналы (Signals):</strong> асинхронные уведомления о событиях (например, <code>SIGINT</code> по нажатию <code>Ctrl+C</code> или <code>SIGKILL</code>).</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 20">
+                <input type="checkbox" class="learn-cb" data-num="20">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="21" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№21</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Синхронизация процессов и потоков: необходимость и последствия её отсутствия.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Без синхронизации возникает гонка данных (Race Condition) — два потока одновременно меняют общую переменную и затирают результат друг друга. Ошибки синхронизации ведут к Deadlock (взаимная вечная блокировка) или Starvation (голодание потока).</div>
+                    </div>
+                    <p><strong>Необходимость:</strong> планировщик переключает потоки в произвольный момент времени. Когда несколько потоков одновременно читают и изменяют общие данные, порядок их операций становится непредсказуемым.</p>
+        <h4>Последствия отсутствия или ошибок синхронизации:</h4>
+        <ul>
+            <li><strong>Состояние гонки (Race Condition):</strong> результат работы зависит от того, какой поток успел выполниться на микросекунду раньше (например, два потока одновременно считывают баланс 1000 ₽, прибавляют по 100 ₽ и записывают 1100 ₽ вместо 1200 ₽).</li>
+            <li><strong>Повреждение данных и сбои:</strong> один поток читает структуру в момент её перезаписи другим потоком, что вызывает аварийное завершение программы.</li>
+            <li><strong>Взаимная блокировка (Deadlock):</strong> поток А держит ресурс 1 и ждёт ресурс 2, а поток Б держит ресурс 2 и ждёт ресурс 1 — оба зависают навсегда.</li>
+            <li><strong>Голодание (Starvation):</strong> низкоприоритетный поток бесконечно откладывается и не получает доступ к ресурсу.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 21">
+                <input type="checkbox" class="learn-cb" data-num="21">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="22" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№22</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Критическая секция и блокирующие переменные: роль в корректной работе параллельных потоков.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Критическая секция — кусок кода, работающий с общими данными (внутри может быть только 1 поток). Защищается через атомарные инструкции (CAS), Спинлок (крутится в цикле), Мьютекс (усыпляет ждущий поток) и Семафор (счётчик разрешений для N потоков).</div>
+                    </div>
+                    <p><strong>Критическая секция</strong> — участок кода, в котором поток обращается к общим разделяемыми ресурсам (переменной, файлу, БД). Главный принцип — <strong>взаимное исключение (Mutual Exclusion)</strong>: одновременно в критической секции может находиться только один поток.</p>
+        <h4>Блокирующие переменные и примитивы синхронизации:</h4>
+        <ul>
+            <li><strong>Атомарные блокирующие переменные:</strong> обычная переменная-флаг не защищает от гонок при переключении потоков между проверкой и записью, поэтому применяются неделимые инструкции процессора (например, <em>CAS — Compare-And-Swap</em>).</li>
+            <li><strong>Спинлок (Spinlock):</strong> поток проверяет блокировку в активном цикле, не уступая процессор (эффективен только для сверхкоротких ожиданий в ядре).</li>
+            <li><strong>Мьютекс (Mutex):</strong> объект владения (<code>lock</code> / <code>unlock</code>). Если мьютекс занят, ядро усыпляет второй поток без траты ресурсов CPU и будит его после освобождения.</li>
+            <li><strong>Семафор (Semaphore):</strong> счётчик разрешений. Позволяет ограничить количество потоков, одновременно работающих с ресурсом (при счётчике = 1 работает аналогично мьютексу).</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 22">
+                <input type="checkbox" class="learn-cb" data-num="22">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="23" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№23</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Абстрактная память: связь с виртуальной памятью и управлением ресурсами операционной системы.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Абстрактная память — иллюзия непрерывного массива байтов от 0 до максимума для каждого процесса. Реализуется через виртуальную память: она изолирует процессы друг от друга, склеивает разрозненные куски RAM и позволяет выгружать лишнее на диск.</div>
+                    </div>
+                    <p><strong>Абстрактная память</strong> (логическое адресное пространство) — это единая непрерывная модель памяти (от адреса <code>0</code> до максимума), которую ОС предоставляет каждому процессу вместо прямого доступа к физическим ячейкам ОЗУ.</p>
+        <h4>Связь с виртуальной памятью и управлением ресурсами:</h4>
+        <p><strong>Виртуальная память</strong> — это механизм реализации абстрактной памяти. Благодаря ей ядро ОС эффективно управляет ограниченной физической RAM:</p>
+        <ul>
+            <li><strong>Изоляция:</strong> одинаковые виртуальные адреса в разных программах отображаются на разные физические адреса ОЗУ — процессы не могут повредить друг друга.</li>
+            <li><strong>Устранение фрагментации:</strong> разрозненные свободные области физической памяти объединяются для программы в единое непрерывное пространство.</li>
+            <li><strong>Экономия ОЗУ:</strong> в физической памяти держатся только активно используемые участки программы, а неиспользуемые выгружаются на диск.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 23">
+                <input type="checkbox" class="learn-cb" data-num="23">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="24" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№24</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Виртуальная память: принципы работы, подкачка, страничная организация и отображение адресов.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Виртуальная память делится на страницы (Pages, обычно 4 КБ), а RAM — на кадры (Frames). Блок MMU в процессоре переводит адреса по таблице страниц с помощью кэша TLB. Если страницы нет в RAM → прерывание Page Fault и подгрузка с диска (swap).</div>
+                    </div>
+                    <ul>
+            <li><strong>Страничная организация:</strong> виртуальная память делится на блоки фиксированного размера (обычно <strong>4 КБ</strong>) — <em>страницы (Pages)</em>, а физическая ОЗУ — на такие же <em>страничные кадры (Frames)</em>.</li>
+            <li><strong>Отображение адресов:</strong> для каждого процесса ядро хранит <strong>таблицу страниц (Page Table)</strong>, связывающую виртуальные страницы с физическими кадрами ОЗУ.</li>
+            <li><strong>Аппаратная трансляция (MMU и TLB):</strong> блок <strong>MMU</strong> в процессоре переводит виртуальные адреса в физические, используя сверхбыстрый кэш последних переводов <strong>TLB</strong>.</li>
+            <li><strong>Подкачка и страничный сбой (Page Fault):</strong> если нужной страницы нет в ОЗУ, MMU генерирует прерывание <em>Page Fault</em>. Ядро загружает страницу с диска из области подкачки (<code>swap</code>) в свободный кадр ОЗУ, обновляет таблицу страниц и продолжает работу программы.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 24">
+                <input type="checkbox" class="learn-cb" data-num="24">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="25" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№25</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Файловая система: структура, элементы и принципы хранения данных.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Структура раздела (на примере ext4): 1) Загрузочный блок, 2) Суперблок (паспорт ФС), 3) Битовые карты (свободные блоки и inode), 4) Таблица inode (метаданные файла: права, владелец, размер, адреса блоков — без имени!), 5) Блоки данных. Журналирование спасает от сбоев питания.</div>
+                    </div>
+                    <p><strong>Файловая система (ФС)</strong> — способ организации, хранения, именования и доступа к данным на накопителе.</p>
+        <h4>Основные элементы структуры (на примере Linux <code>ext4</code>):</h4>
+        <ol>
+            <li><strong>Загрузочный блок (Boot Block):</strong> начальные секторы раздела для загрузчика ОС.</li>
+            <li><strong>Суперблок (Superblock):</strong> метаданные всей ФС (тип, размер блока, число блоков и индексных дескрипторов, свободное место); дублируется для надёжности.</li>
+            <li><strong>Битовые карты (Bitmaps):</strong> карты занятости блоков данных и структур <code>inode</code>.</li>
+            <li><strong>Таблица индексных дескрипторов (Inode Table):</strong> каждый файл имеет уникальный <code>inode</code>, где хранятся права доступа, владелец, размер, даты и ссылки на блоки данных (само имя файла хранится в каталоге).</li>
+            <li><strong>Блоки данных (Data Blocks):</strong> область непосредственного хранения содержимого файлов и каталогов.</li>
+        </ol>
+        <p><strong>Принципы хранения:</strong> выделение места блоками (кластерами) и <strong>журналирование</strong> (предварительная запись изменений в журнал для защиты от повреждения ФС при сбое питания).</p>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 25">
+                <input type="checkbox" class="learn-cb" data-num="25">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="26" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№26</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Откачка и подкачка: влияние на производительность и использование ОЗУ.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Откачка (Swap-out) — сброс старых страниц из ОЗУ на диск (swap / pagefile.sys), когда кончается RAM. Подкачка (Swap-in) — возврат их в ОЗУ. Если RAM совсем мало и диск непрерывно гоняет страницы туда-сюда — начинается пробуксовка (Thrashing) и жёсткие тормоза.</div>
+                    </div>
+                    <ul>
+            <li><strong>Откачка (Swap-out / Page-out):</strong> выгрузка давно неиспользуемых страниц памяти из ОЗУ в область подкачки на диске (раздел/файл <code>swap</code> в Linux, <code>pagefile.sys</code> в Windows) при нехватке оперативной памяти.</li>
+            <li><strong>Подкачка (Swap-in / Page-in):</strong> обратное чтение выгруженных страниц с диска в ОЗУ при обращении к ним программы.</li>
+        </ul>
+        <h4>Влияние на систему:</h4>
+        <ul>
+            <li><strong>Польза для ОЗУ:</strong> позволяет запускать больше приложений, чем вмещает физическая память, освобождает ОЗУ под дисковый кэш и предотвращает аварийное завершение программ при пиковой нагрузке.</li>
+            <li><strong>Влияние на скорость:</strong> диск (даже SSD) на порядки медленнее ОЗУ. При острой нехватке RAM начинается постоянная перекачка страниц туда-обратно — <strong>пробуксовка (Thrashing)</strong>, из-за чего система резко тормозит. В современных Linux для ускорения используют <code>zram</code> (сжатие страниц прямо в ОЗУ).</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 26">
+                <input type="checkbox" class="learn-cb" data-num="26">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="27" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№27</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Диспетчеризация в операционных системах: роль в выполнении задач.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Планировщик выбирает, кто пойдёт на CPU, а Диспетчер (Dispatcher) физически переключает контекст: сохраняет регистры и стек старого потока, загружает регистры и таблицу страниц нового, переводит CPU в User Mode. Время переключения — латентность диспетчеризации.</div>
+                    </div>
+                    <p><strong>Диспетчеризация</strong> — это механизм непосредственного переключения процессора с одного потока на другой. Если <em>планировщик</em> выбирает, кто будет работать следующим, то <em>диспетчер (Dispatcher)</em> физически выполняет передачу управления.</p>
+        <h4>Действия диспетчера при переключении контекста (Context Switch):</h4>
+        <ol>
+            <li>Сохраняет контекст текущего потока (регистры CPU, счётчик команд, указатель стека) в блок управления процессом/потоком (PCB/TCB).</li>
+            <li>Загружает в регистры процессора сохранённый контекст и таблицу страниц памяти нового потока.</li>
+            <li>Переключает процессор из режима ядра (Kernel Mode) в пользовательский режим (User Mode).</li>
+            <li>Передаёт управление на инструкцию, с которой новый поток должен продолжить работу.</li>
+        </ol>
+        <p><strong>Роль:</strong> обеспечивает многозадачность. Важнейшая характеристика — <strong>латентность диспетчеризации</strong> (время переключения): чем она меньше, тем выше полезная производительность системы.</p>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 27">
+                <input type="checkbox" class="learn-cb" data-num="27">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="28" data-block="b4">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№28</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Планирование в операционных системах: алгоритмы и механизмы планирования процессов и потоков.</span>
+                        <span class="q-tag">Процессы и потоки</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Режимы: невытесняющий и вытесняющий (по таймеру). Алгоритмы: FIFO (очередь, есть «эффект конвоя»), SJF (сначала короткие), Round Robin (всем равный квант времени по кругу), Приоритеты + старение (aging против голодания), CFS/EEVDF (справедливый планировщик Linux).</div>
+                    </div>
+                    <p><strong>Два режима планирования:</strong> <em>невытесняющее</em> (поток сам отдаёт CPU при завершении или вводе-выводе) и <em>вытесняющее</em> (ОС принудительно прерывает поток по таймеру по истечении кванта времени).</p>
+        <h4>Основные алгоритмы планирования:</h4>
+        <ul>
+            <li><strong>FIFO / FCFS (первым пришёл — первым обслужен):</strong> простая очередь; минус — «эффект конвоя», когда одна долгая задача тормозит все быстрые.</li>
+            <li><strong>SJF / SRTF (кратчайшая задача первой):</strong> минимизирует среднее время ожидания, но долгие задачи могут страдать от «голодания».</li>
+            <li><strong>Round Robin (карусель):</strong> каждому потоку выдаётся равный короткий квант времени (10–20 мс); не успевшие отправляются в конец очереди.</li>
+            <li><strong>Приоритетное планирование и многоуровневые очереди (MLFQ):</strong> интерактивные задачи получают высокий приоритет; для защиты от голодания фоновых задач применяется «старение» (aging — постепенное повышение приоритета ожидающих).</li>
+            <li><strong>CFS / EEVDF (планировщик Linux):</strong> справедливо распределяет время CPU пропорционально весу задач, отслеживая виртуальное время выполнения каждого потока.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 28">
+                <input type="checkbox" class="learn-cb" data-num="28">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="29" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№29</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Иерархия памяти: уровни, характеристики и влияние на производительность и работу операционной системы.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Пирамида памяти (от быстрой и маленькой к огромной и медленной): Регистры CPU (<1 нс) → Кэш L1–L3 (1–15 нс) → RAM (50–100 нс) → SSD/HDD (мкс–мс) → Сетевые хранилища. Работает за счёт принципа локальности; ОС использует свободную RAM как дисковый кэш.</div>
+                    </div>
+                    <table>
+            <thead>
+                <tr><th>Уровень (сверху вниз)</th><th>Объём</th><th>Скорость доступа</th><th>Энергозависимость</th><th>Управление</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1. Регистры CPU</strong></td><td>Сотни байт</td><td>&lt; 1 нс (1 такт)</td><td>Да</td><td>Процессор / компилятор</td></tr>
+                <tr><td><strong>2. Кэш CPU (L1–L3)</strong></td><td>Десятки КБ – десятки МБ</td><td>1 – 15 нс</td><td>Да</td><td>Аппаратно контроллером CPU</td></tr>
+                <tr><td><strong>3. Оперативная память (RAM)</strong></td><td>8 – 128+ ГБ</td><td>50 – 100 нс</td><td>Да</td><td>Ядро ОС</td></tr>
+                <tr><td><strong>4. Накопители (SSD / HDD)</strong></td><td>Сотни ГБ – ТБ</td><td>~50 мкс (SSD) / ~10 мс (HDD)</td><td>Нет</td><td>ОС (ФС и swap)</td></tr>
+                <tr><td><strong>5. Сетевые / внешние хранилища</strong></td><td>Десятки ТБ+</td><td>Десятки – сотни мс</td><td>Нет</td><td>ОС и сетевые службы</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Влияние на работу ОС:</strong> иерархия эффективна благодаря <em>принципу локальности</em> (программы часто обращаются к тем же или соседним данным). ОС использует свободную ОЗУ как дисковый кэш, многократно ускоряя повторное открытие файлов и программ.</p>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 29">
+                <input type="checkbox" class="learn-cb" data-num="29">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="30" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№30</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Типы адресации и преобразование виртуальных адресов в физические: аппаратные и программные механизмы.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Физический адрес — реальная ячейка RAM; виртуальный — адрес внутри процесса (делится на номер страницы VPN + смещение Offset). Аппаратно MMU ищет VPN в кэше TLB или в таблице страниц (регистр CR3) и подставляет номер физического кадра PFN + Offset.</div>
+                    </div>
+                    <ul>
+            <li><strong>Физическая адресация:</strong> реальные номера ячеек в микросхемах ОЗУ (используются ядром и контроллерами при прямом доступе к памяти — DMA).</li>
+            <li><strong>Виртуальная (логическая) адресация:</strong> адреса внутри изолированного пространства процесса, которыми оперируют программы.</li>
+        </ul>
+        <h4>Механизм преобразования (аппаратный + программный):</h4>
+        <ol>
+            <li>Виртуальный адрес делится на <strong>номер виртуальной страницы (VPN)</strong> и <strong>смещение внутри страницы (Offset)</strong>.</li>
+            <li><strong>Аппаратный уровень (MMU + TLB):</strong> блок <strong>MMU</strong> ищет VPN в кэше трансляции <strong>TLB</strong>. При промахе (<em>TLB Miss</em>) MMU аппаратно считывает многоуровневую таблицу страниц из ОЗУ (адрес её корня лежит в регистре <code>CR3</code>), получает <strong>номер физического кадра (PFN)</strong> и объединяет его со смещением <code>Offset</code>.</li>
+            <li><strong>Программный уровень (ядро ОС):</strong> ядро создаёт и обновляет таблицы страниц, переключает регистр <code>CR3</code> при смене процесса и обрабатывает прерывания <em>Page Fault</em>, подгружая страницы с диска.</li>
+        </ol>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 30">
+                <input type="checkbox" class="learn-cb" data-num="30">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="card" data-num="31" data-block="b5">
+        <div class="card-top">
+            <details class="card-details">
+                <summary class="card-summary">
+                    <span class="q-num">№31</span>
+                    <span class="q-title-wrap">
+                        <span class="q-title">Файловая система: функции, типы файлов и особенности реализации в различных операционных системах.</span>
+                        <span class="q-tag">Память и ФС</span>
+                    </span>
+                    <span class="chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div class="card-body">
+                    <div class="tldr-box">
+                        <div class="tldr-label">💡 Суть на экзамен (запомни это):</div>
+                        <div>Типы файлов в Linux: обычные (-), каталоги (d), ссылки (l — жёсткие и символьные), устройства (b — блочные диски, c — символьные терминалы), каналы (p) и сокеты (s). Отличия ОС: Linux (корень /, регистрозависимость, ext4/XFS), Windows (буквы C:\, без регистра, NTFS/MFT), macOS (APFS).</div>
+                    </div>
+                    <p><strong>Функции ФС:</strong> иерархическая организация и поиск файлов, учёт свободного места, хранение метаданных, контроль прав доступа и обеспечение целостности данных при сбоях.</p>
+        <h4>Типы файлов (на примере Linux/UNIX):</h4>
+        <ul>
+            <li><strong>Обычные файлы (<code>-</code>):</strong> документы, программы, медиафайлы, архивы.</li>
+            <li><strong>Каталоги (<code>d</code>):</strong> папки со списком имён файлов и их номеров <code>inode</code>.</li>
+            <li><strong>Ссылки (<code>l</code>):</strong> символьные (ярлыки по пути) и жёсткие (дополнительные имена для одного <code>inode</code>).</li>
+            <li><strong>Файлы устройств (<code>b</code> — блочные, <code>c</code> — символьные):</strong> диски (<code>/dev/sda</code>), терминалы, <code>/dev/null</code>.</li>
+            <li><strong>Каналы (<code>p</code> — FIFO) и сокеты (<code>s</code>):</strong> интерфейсы межпроцессного обмена.</li>
+        </ul>
+        <h4>Особенности в разных ОС:</h4>
+        <ul>
+            <li><strong>Linux (<code>ext4</code>, <code>XFS</code>, <code>Btrfs</code>):</strong> единое дерево от корня <code>/</code>, диски монтируются в каталоги, имена <strong>регистрозависимы</strong>, права по модели <code>rwx</code> и ACL.</li>
+            <li><strong>Windows (<code>NTFS</code>, <code>exFAT</code>):</strong> отдельные буквы дисков (<code>C:\</code>), имена <strong>регистронезависимы</strong>, метаданные хранятся в таблице MFT, развитые списки ACL и шифрование EFS.</li>
+            <li><strong>macOS (<code>APFS</code>):</strong> оптимизирована под SSD, мгновенное клонирование файлов (Copy-on-Write), снимки (snapshots) и нативное шифрование.</li>
+        </ul>
+                </div>
+            </details>
+            <label class="learn-pill" aria-label="Отметить вопрос 31">
+                <input type="checkbox" class="learn-cb" data-num="31">
+                <span class="txt-no">Не выучил</span>
+                <span class="txt-yes">✓ Выучил</span>
+            </label>
+        </div>
+    </div>
+    
+        </div>
+        <div class="empty-state" id="listEmpty" style="display: none;">Ничего не найдено. Попробуй другое слово или фильтр.</div>
+    </section>
+</div>
+
+<script>
+const DATA = [{"num": 1, "block": "b1", "blockName": "База и загрузка", "q": "Операционная система: определение, функции. Операционная система как ключевой компонент программного обеспечения компьютера.", "tldr": "ОС — это главный посредник между железом и программами. Её 3 задачи: делить ресурсы (CPU, ОЗУ, диск), давать программам удобные абстракции (файлы, окна, сокеты) и изолировать их друг от друга ради безопасности.", "a": "<p><strong>Операционная система (ОС)</strong> — это комплекс системных программ, который управляет аппаратным обеспечением компьютера и выступает посредником между железом, прикладными программами и пользователем.</p>\n        <p>Без ОС каждой программе пришлось бы самостоятельно управлять процессором, оперативной памятью и контроллерами дисков. ОС делает из сложного набора микросхем удобную «виртуальную машину».</p>\n        <h4>Три главные функции ОС:</h4>\n        <ul>\n            <li><strong>Управление ресурсами:</strong> распределяет процессорное время, оперативную память и место на накопителях между конкурирующими программами.</li>\n            <li><strong>Предоставление абстракций (API):</strong> скрывает сложное железо за понятными объектами — файлами, папками, окнами, процессами и сетевыми сокетами.</li>\n            <li><strong>Безопасность и изоляция:</strong> разграничивает права пользователей и не даёт сбойной программе залезть в чужую память или уронить всю систему.</li>\n        </ul>", "quiz": {"q": "Что из перечисленного НЕ относится к основным функциям операционной системы?", "opts": ["Распределение процессорного времени и оперативной памяти", "Изоляция процессов и защита данных пользователей", "Компиляция исходного кода пользовательских сайтов в браузере", "Предоставление программам абстракций (файлы, сокеты, API)"], "ans": 2, "exp": "ОС управляет ресурсами, даёт абстракции железа и обеспечивает безопасность, а компиляцией сайтов занимается движок браузера."}}, {"num": 2, "block": "b1", "blockName": "База и загрузка", "q": "Классификация операционных систем: критерии и характеристика каждой категории.", "tldr": "ОС делят по 4 признакам: числу пользователей (одно- / многопользовательские), числу задач (одно- / многозадачные), назначению (десктоп, сервер, мобильные, RTOS) и лицензии (закрытые проприетарные / Open Source).", "a": "<table>\n            <thead>\n                <tr><th>Критерий</th><th>Категории и их особенности</th></tr>\n            </thead>\n            <tbody>\n                <tr><td><strong>Число пользователей</strong></td><td><strong>Однопользовательские</strong> (обычные домашние ПК) и <strong>многопользовательские</strong> (Linux/Windows-серверы, где одновременно работают десятки сессий с разграничением прав).</td></tr>\n                <tr><td><strong>Число задач</strong></td><td><strong>Однозадачные</strong> (старый MS-DOS — выполняется одна программа) и <strong>многозадачные</strong> (современные ОС, где параллельно работают браузер, музыка и терминал).</td></tr>\n                <tr><td><strong>Назначение</strong></td><td><strong>Десктопные</strong> (Windows, macOS, Альт Рабочая станция), <strong>серверные</strong> (Альт Сервер, Ubuntu Server), <strong>мобильные</strong> (Android, iOS), <strong>встраиваемые и ОС реального времени (RTOS)</strong> для станков, автопилотов и медтехники.</td></tr>\n                <tr><td><strong>Тип лицензии</strong></td><td><strong>Проприетарные</strong> с закрытым исходным кодом (Windows, macOS) и <strong>открытые / Open Source</strong> (Linux, FreeBSD).</td></tr>\n            </tbody>\n        </table>", "quiz": {"q": "Чем ОС реального времени (RTOS) отличается от обычной десктопной ОС?", "opts": ["Она работает только без подключения к интернету", "Гарантирует выполнение задачи строго за заданное время без задержек", "Поддерживает только одного пользователя и одно окно", "Не использует оперативную память"], "ans": 1, "exp": "В RTOS (станки, автопилоты, медоборудование) критична жёсткая предсказуемость времени отклика."}}, {"num": 3, "block": "b1", "blockName": "База и загрузка", "q": "Историческое развитие операционных систем: основные этапы, технологические и социальные факторы эволюции.", "tldr": "4 этапа: 1) Лампы (ОС нет, ввод с перфокарт) → 2) Транзисторы (пакетная обработка заданий пачками) → 3) Интегральные схемы (многозадачность и разделение времени, рождение UNIX) → 4) Микропроцессоры (ПК, GUI, Linux, смартфоны).", "a": "<ol>\n            <li><strong>1-е поколение (1945–1955, вакуумные лампы):</strong> ОС не существовало. Программист сам сидел за пультом управления и вводил код с перфокарт.</li>\n            <li><strong>2-е поколение (1955–1965, транзисторы и пакетная обработка):</strong> машины стали надёжнее и дороже, простой процессора при ручной смене задач обходился слишком дорого. Появились первые ОС с <em>пакетной обработкой</em>: задания собирали в пачки на магнитной ленте и запускали друг за другом автоматически.</li>\n            <li><strong>3-е поколение (1965–1980, интегральные схемы и разделение времени):</strong> рост числа пользователей привёл к появлению многозадачности и режима разделения времени (Time-Sharing) — к одному мейнфрейму подключали десятки терминалов (рождение UNIX).</li>\n            <li><strong>4-е поколение (1980 — наши дни, микропроцессоры и массовый рынок):</strong> удешевление компьютеров сделало их массовыми. Появились графические интерфейсы (Windows, macOS), открытый Linux, мобильные ОС и облачная виртуализация.</li>\n        </ol>", "quiz": {"q": "Для чего во 2-м поколении ЭВМ (1955–1965) придумали пакетную обработку?", "opts": ["Чтобы запускать графические игры", "Чтобы дорогой процессор не простаивал, пока человек вручную меняет задачи", "Чтобы подключать смартфоны по Wi-Fi", "Чтобы шифровать файлы на SSD"], "ans": 1, "exp": "Задачи собирали пачкой на магнитную ленту, и ОС запускала их по очереди без ручных пауз."}}, {"num": 4, "block": "b1", "blockName": "База и загрузка", "q": "Специальные параметры загрузки: назначение и применение при настройке или восстановлении системы.", "tldr": "Спецпараметры загрузки передаются ядру/загрузчику до старта ОС для ремонта или отладки: Safe Mode (минимум драйверов), rescue.target/single (консоль root без сети и графики), verbose (лог загрузки вместо заставки), LiveUSB.", "a": "<p><strong>Специальные параметры загрузки</strong> — это флаги и режимы, которые передаются загрузчику или ядру до старта ОС, чтобы изменить её поведение при сбоях, отладке или обслуживании.</p>\n        <ul>\n            <li><strong>Безопасный режим (Safe Mode):</strong> грузит только базовые драйверы и минимум служб. Выручает, если кривой драйвер или программа вешают систему при старте.</li>\n            <li><strong>Однопользовательский режим / режим восстановления (<code>single</code>, <code>rescue.target</code>):</strong> запускает минимальную консоль под <code>root</code> без сети и графики для правки конфигов (например, <code>/etc/fstab</code>) или сброса забытого пароля.</li>\n            <li><strong>Подробный вывод и отладка (<code>verbose</code>, отключение <code>quiet splash</code>):</strong> убирает красивую заставку и выводит на экран лог запуска всех служб, чтобы увидеть, на каком именно шаге система зависает.</li>\n            <li><strong>Загрузка с внешнего носителя (LiveCD / LiveUSB):</strong> запуск ОС с флешки в оперативной памяти для лечения системы или спасения файлов с диска.</li>\n        </ul>", "quiz": {"q": "Какой режим загрузки в Linux (systemd) открывает минимальную консоль под root для починки системы?", "opts": ["graphical.target", "rescue.target", "multi-user.target", "quiet splash"], "ans": 1, "exp": "rescue.target (однопользовательский режим восстановления) нужен для ремонта конфигов, например /etc/fstab."}}, {"num": 5, "block": "b1", "blockName": "База и загрузка", "q": "Процесс загрузки операционной системы: этапы и ключевые компоненты.", "tldr": "Цепочка запуска: 1) Питание и BIOS/UEFI (проверка железа POST) → 2) Поиск загрузочного диска (MBR/EFI) → 3) Загрузчик (GRUB / Windows Boot Manager) → 4) Ядро + initramfs → 5) Система инициализации (systemd) и службы.", "a": "<ol>\n            <li><strong>Включение и POST (Power-On Self-Test):</strong> прошивка материнской платы (BIOS или UEFI) проверяет исправность процессора, ОЗУ, видеокарты и контроллеров.</li>\n            <li><strong>Поиск загрузочного устройства:</strong> BIOS/UEFI ищет носитель с загрузчиком (через сектор MBR в старых системах или раздел EFI в новых).</li>\n            <li><strong>Загрузчик (Bootloader — GRUB в Linux, Windows Boot Manager):</strong> при необходимости показывает меню выбора ОС и загружает образ ядра в оперативную память.</li>\n            <li><strong>Инициализация ядра и <code>initramfs</code>:</strong> ядро распаковывается в ОЗУ, подгружает временный образ <code>initramfs</code> с базовыми драйверами дисков и монтирует корневую файловую систему <code>/</code>.</li>\n            <li><strong>Система инициализации (<code>systemd</code> в Linux, <code>smss.exe</code>/<code>wininit</code> в Windows):</strong> запускает фоновые службы (сеть, звук, SSH), поднимает графическую оболочку и экран входа в систему.</li>\n        </ol>", "quiz": {"q": "Что делает прошивка BIOS/UEFI на самом первом этапе включения компьютера (POST)?", "opts": ["Запускает графический рабочий стол и браузер", "Проверяет исправность процессора, ОЗУ и базового железа", "Монтирует сетевые папки NFS", "Создаёт файл подкачки swap"], "ans": 1, "exp": "POST (Power-On Self-Test) — самотестирование оборудования сразу после подачи питания."}}, {"num": 6, "block": "b1", "blockName": "База и загрузка", "q": "Режимы запуска операционной системы: типы, характеристики и сценарии использования.", "tldr": "В systemd режимы называются targets: graphical.target (рабочий стол с графикой), multi-user.target (серверный режим: сеть и службы есть, графики нет), rescue.target (ремонт под root), emergency.target (аварийный, корень только для чтения).", "a": "<p>В современных дистрибутивах Linux (включая ОС «Альт») режимы запуска называются целями <code>systemd</code> (<strong>targets</strong>):</p>\n        <table>\n            <thead>\n                <tr><th>Режим / Target</th><th>Что запускается</th><th>Когда используется</th></tr>\n            </thead>\n            <tbody>\n                <tr><td><strong>Графический режим</strong><br><code>graphical.target</code></td><td>Все службы, сеть и графический рабочий стол</td><td>Обычная повседневная работа на рабочей станции</td></tr>\n                <tr><td><strong>Многопользовательский текстовый</strong><br><code>multi-user.target</code></td><td>Сеть и все фоновые службы, но только консоль без графики</td><td>Серверы (экономит ОЗУ и CPU, не тратя ресурсы на графику)</td></tr>\n                <tr><td><strong>Режим восстановления</strong><br><code>rescue.target</code> / Safe Mode</td><td>Минимальная система, корневая ФС и консоль <code>root</code></td><td>Ремонт системы, откат обновлений, исправление ошибок монтирования</td></tr>\n                <tr><td><strong>Аварийный режим</strong><br><code>emergency.target</code></td><td>Только ядро и корень <code>/</code> в режиме «только чтение»</td><td>Критические сбои, когда даже <code>rescue.target</code> не грузится</td></tr>\n            </tbody>\n        </table>", "quiz": {"q": "Какой режим запуска обычно ставят по умолчанию на Linux-серверах для экономии ресурсов?", "opts": ["graphical.target", "multi-user.target", "emergency.target", "Safe Mode"], "ans": 1, "exp": "В multi-user.target работают сеть и все серверные службы, но не тратится ОЗУ и CPU на графическую оболочку."}}, {"num": 7, "block": "b2", "blockName": "Интерфейсы и драйверы", "q": "Типы пользовательских интерфейсов в ОС: сравнение по удобству, функциональности и области применения.", "tldr": "4 типа: CLI (командная строка — минимум ресурсов, максимум гибкости и скриптов), GUI (окна и мышь — удобно новичкам, ест много ОЗУ/GPU), TUI (меню в консоли типа nano/mc), NUI (тачскрин и голос на смартфонах).", "a": "<p>Основные виды: <strong>CLI</strong> (командная строка), <strong>GUI</strong> (графический интерфейс с окнами — WIMP), <strong>TUI</strong> (псевдографические меню в консоли вроде <code>mc</code> или <code>nano</code>) и <strong>NUI</strong> (сенсорный и голосовой интерфейс).</p>\n        <table>\n            <thead>\n                <tr><th>Критерий</th><th>CLI (Командная строка)</th><th>GUI (Графический)</th><th>NUI (Сенсорный / голосовой)</th></tr>\n            </thead>\n            <tbody>\n                <tr><td><strong>Удобство</strong></td><td>Высокий порог входа, нужно знать команды и ключи</td><td>Максимально нагляден и интуитивно понятен</td><td>Интуитивен для простых действий, не нужна клавиатура</td></tr>\n                <tr><td><strong>Функциональность</strong></td><td>Полная: тонкая настройка, скрипты, конвейеры (<code>|</code>)</td><td>Ограничена кнопками, которые вынес разработчик</td><td>Базовая: неудобно писать код и править конфиги</td></tr>\n                <tr><td><strong>Ресурсы и применение</strong></td><td>Почти не ест ОЗУ. Серверы, DevOps, администрирование</td><td>Требует ОЗУ и GPU. Обычные ПК, монтаж, дизайн, игры</td><td>Смартфоны, планшеты, терминалы, умные колонки</td></tr>\n            </tbody>\n        </table>", "quiz": {"q": "В чём главное преимущество CLI (командной строки) перед GUI для администрирования?", "opts": ["Не нужно запоминать никакие команды", "Минимальный расход ресурсов и возможность автоматизации скриптами", "Красивые анимации окон", "Управление жестами без клавиатуры"], "ans": 1, "exp": "CLI почти не потребляет ОЗУ и позволяет объединять команды в конвейеры и скрипты."}}, {"num": 8, "block": "b2", "blockName": "Интерфейсы и драйверы", "q": "Приглашение операционной системы: формирование, виды и роль в пользовательской работе.", "tldr": "Приглашение (например, [user@host ~]$) показывает готовность терминала к вводу. Формируется через переменную PS1 (в Linux) или PROMPT (в Windows): видно имя юзера, хост, папку и права ($ — обычный юзер, # — root).", "a": "<p><strong>Приглашение ОС (Command Prompt)</strong> — это строка символов в терминале (например, <code>[user@host-182 ~]$ </code>), которой командная оболочка показывает готовность принимать команды.</p>\n        <ul>\n            <li><strong>Как формируется:</strong> задаётся переменными окружения — <code>PS1</code> в Linux (Bash) и <code>PROMPT</code> в Windows. В шаблон подставляются имя пользователя (<code>\\u</code>), имя хоста (<code>\\h</code>), текущая папка (<code>\\w</code>, где <code>~</code> — домашний каталог) и символ прав: <code>$</code> — обычный пользователь, <code>#</code> — суперпользователь <code>root</code>.</li>\n            <li><strong>Виды приглашений:</strong>\n                <ul>\n                    <li><em>Основное (<code>PS1</code>):</em> обычное ожидание команды.</li>\n                    <li><em>Вторичное (<code>PS2</code>, обычно <code>&gt; </code>):</em> появляется при незавершённом вводе (не закрыта кавычка или строка перенесена через <code>\\</code>).</li>\n                    <li><em>Приглашения программ:</em> внутри интерактивных утилит (<code>Команда (m для справки):</code> в <code>fdisk</code> или <code>&gt;&gt;&gt;</code> в Python).</li>\n                </ul>\n            </li>\n            <li><strong>Роль в работе:</strong> даёт мгновенный контекст — видно, на каком сервере ты находишься, в какой директории лежат файлы и не работаешь ли ты под <code>root</code>.</li>\n        </ul>", "quiz": {"q": "Что означает символ # в конце приглашения командной строки Linux (например, [root@host ~]#)?", "opts": ["Командная оболочка зависла", "Команды выполняются с правами суперпользователя root", "Отключён доступ в интернет", "Это вторичное приглашение переноса строки"], "ans": 1, "exp": "Символ $ означает обычного пользователя, а # предупреждает, что ты работаешь под root."}}, {"num": 9, "block": "b2", "blockName": "Интерфейсы и драйверы", "q": "Утилиты операционных систем: определение, классификация по назначению и примеры.", "tldr": "Утилиты — вспомогательные системные программы для обслуживания ОС и железа (в отличие от прикладных игр и браузеров). Делятся на файловые (ls, grep, tar), дисковые (fdisk, mkfs, mdadm), процессные (ps, top, systemctl) и сетевые (ip, ping, ssh).", "a": "<p><strong>Утилиты</strong> — это вспомогательные системные программы, которые расширяют возможности ОС и служат для настройки, диагностики, обслуживания системы и работы с железом (в отличие от прикладных программ вроде браузера или редактора).</p>\n        <ul>\n            <li><strong>Управление файлами и поиск:</strong> <code>ls</code>, <code>cp</code>, <code>find</code>, <code>grep</code>, архиваторы <code>tar</code>, Проводник.</li>\n            <li><strong>Работа с дисками и ФС:</strong> разметка, форматирование, проверка и сборка массивов — <code>fdisk</code>, <code>mkfs.ext4</code>, <code>fsck</code>, <code>mount</code>, <code>lvcreate</code>, <code>mdadm</code>, Управление дисками в Windows.</li>\n            <li><strong>Мониторинг и службы:</strong> <code>ps</code>, <code>top</code>, <code>htop</code>, <code>systemctl</code>, <code>journalctl</code>, Диспетчер задач.</li>\n            <li><strong>Сетевые утилиты:</strong> <code>ip</code>, <code>ping</code>, <code>nslookup</code>, <code>iptables</code>, <code>ssh</code>, <code>ss</code>.</li>\n            <li><strong>Резервное копирование:</strong> <code>rsync</code>, <code>dd</code>, утилиты создания снимков системы.</li>\n        </ul>", "quiz": {"q": "Какая из этих утилит относится к работе с дисками и разделами?", "opts": ["nslookup", "fdisk", "htop", "grep"], "ans": 1, "exp": "fdisk используется для разметки дисков; nslookup — для DNS, htop — для процессов, grep — для поиска текста."}}, {"num": 10, "block": "b2", "blockName": "Интерфейсы и драйверы", "q": "Драйвер устройства: определение и механизм взаимодействия с операционной системой.", "tldr": "Драйвер — программа-переводчик между ядром ОС и конкретной железкой. Схема: программа делает системный вызов ядру → ядро обращается к драйверу → драйвер пишет в контроллер устройства → железка отвечает аппаратным прерыванием (IRQ).", "a": "<p><strong>Драйвер</strong> — это системная программа-переводчик, через которую ядро ОС управляет конкретным оборудованием (видеокартой, сетевым адаптером, накопителем). Ядро работает через унифицированный интерфейс, а драйвер переводит запросы на язык конкретного чипа.</p>\n        <h4>Механизм взаимодействия (по шагам):</h4>\n        <ol>\n            <li>Программа (например, браузер) обращается к ядру ОС через <strong>системный вызов (System Call)</strong>.</li>\n            <li>Ядро определяет нужное устройство и передаёт запрос его драйверу (обычно работает в режиме ядра, в Linux оформляется как загружаемый модуль <code>.ko</code>).</li>\n            <li>Драйвер записывает низкоуровневые команды в регистры контроллера устройства или выделенную память (MMIO).</li>\n            <li>Когда железка выполнила операцию, она посылает процессору сигнал — <strong>аппаратное прерывание (IRQ)</strong>.</li>\n            <li>Процессор вызывает обработчик прерываний в драйвере, тот забирает готовые данные из буфера устройства и через ядро возвращает их программе.</li>\n        </ol>", "quiz": {"q": "Как устройство сообщает процессору, что оно завершило операцию (например, приняло пакет из сети)?", "opts": ["Перезагружает компьютер", "Посылает аппаратное прерывание (IRQ)", "Создаёт текстовый файл на рабочем столе", "Изменяет переменную PS1"], "ans": 1, "exp": "Аппаратное прерывание (IRQ) заставляет CPU на долю секунды переключиться на обработчик драйвера."}}, {"num": 11, "block": "b3", "blockName": "Ядро и архитектура", "q": "Компоненты ядра операционной системы и вспомогательные модули.", "tldr": "Ядро — сердце ОС в ОЗУ. Его части: планировщик CPU, менеджер памяти, подсистема ввода-вывода, VFS (файлы), сетевой стек и безопасность. Модули ядра (LKM, .ko) — подключаемые на лету драйверы и ФС без перезагрузки ПК.", "a": "<p><strong>Ядро (Kernel)</strong> — центральная часть ОС, которая постоянно находится в оперативной памяти и напрямую управляет аппаратурой.</p>\n        <h4>Основные подсистемы ядра:</h4>\n        <ul>\n            <li><strong>Планировщик задач (Scheduler):</strong> распределяет процессорное время между процессами и потоками.</li>\n            <li><strong>Менеджер памяти (Memory Manager):</strong> выделяет ОЗУ, изолирует память процессов и управляет виртуальной памятью (<code>swap</code>).</li>\n            <li><strong>Подсистема ввода-вывода (I/O):</strong> организует обмен данными с дисками и периферией.</li>\n            <li><strong>Виртуальная файловая система (VFS):</strong> даёт единый интерфейс работы с файлами поверх разных ФС (<code>ext4</code>, <code>NTFS</code>, <code>NFS</code>).</li>\n            <li><strong>Сетевой стек:</strong> реализует сетевые протоколы (TCP/IP) и сокеты.</li>\n            <li><strong>IPC и подсистема безопасности:</strong> обмен данными между процессами и проверка прав доступа.</li>\n        </ul>\n        <p><strong>Вспомогательные модули ядра (LKM — Loadable Kernel Modules):</strong> отдельные компоненты (<code>.ko</code> в Linux, <code>.sys</code> в Windows), которые можно динамически загружать в работающее ядро (<code>modprobe</code>) и выгружать без перезагрузки ПК. Обычно это драйверы и редкие файловые системы.</p>", "quiz": {"q": "Зачем в ядре Linux нужны загружаемые модули ядра (LKM, файлы .ko)?", "opts": ["Чтобы запускать Windows-игры без эмуляторов", "Чтобы подгружать драйверы и ФС в работающее ядро без перезагрузки и не раздувать его", "Чтобы хранить пароли пользователей", "Чтобы рисовать обои рабочего стола"], "ans": 1, "exp": "Модули подключаются (modprobe) только когда нужно конкретное устройство, экономя память ядра."}}, {"num": 12, "block": "b3", "blockName": "Ядро и архитектура", "q": "Привилегированный режим ядра: причины использования, риски и преимущества.", "tldr": "CPU делит код на Kernel Mode (Ring 0 — полный доступ к железу, здесь живёт ядро) и User Mode (Ring 3 — песочница для программ, доступ к железу только через системные вызовы). Плюс: защита и стабильность. Минус: баг драйвера в Ring 0 валит всю ОС (BSOD / Kernel Panic).", "a": "<p>Процессор делит выполнение кода на <strong>режим ядра (Kernel Mode, Ring 0)</strong> с полным доступом к железу и всей памяти, и <strong>пользовательский режим (User Mode, Ring 3)</strong> — изолированную среду для обычных программ, где обращение к ресурсам идёт только через системные вызовы.</p>\n        <ul>\n            <li><strong>Причины использования:</strong> защита системы от случайных ошибок прикладных программ и от вредоносного кода, который иначе мог бы напрямую перезаписать чужую память или остановить процессор.</li>\n            <li><strong>Преимущества:</strong>\n                <ul>\n                    <li><em>Надёжность:</em> зависание или падение браузера в User Mode не обрушивает всю ОС.</li>\n                    <li><em>Безопасность:</em> жёсткая изоляция памяти и контроль прав доступа на уровне ядра.</li>\n                </ul>\n            </li>\n            <li><strong>Риски и недостатки:</strong>\n                <ul>\n                    <li><em>Критичность ошибок:</em> баг в коде ядра или кривого драйвера в Ring 0 валит всю систему (BSOD в Windows или Kernel Panic в Linux).</li>\n                    <li><em>Накладные расходы:</em> каждое переключение между User Mode и Kernel Mode при системном вызове тратит такты процессора.</li>\n                </ul>\n            </li>\n        </ul>", "quiz": {"q": "Что произойдёт, если критическая ошибка возникнет в коде драйвера в режиме ядра (Kernel Mode)?", "opts": ["Закроется только одно окно браузера", "Упадёт вся операционная система (BSOD или Kernel Panic)", "Автоматически очистится корзина", "Ничего не произойдёт, ОС проигнорирует ошибку"], "ans": 1, "exp": "В режиме ядра нет песочницы, поэтому сбой драйвера обрушивает всю систему целиком."}}, {"num": 13, "block": "b3", "blockName": "Ядро и архитектура", "q": "Типы ядер операционных систем: сравнение и характерные особенности.", "tldr": "3 типа ядер: Монолитное (всё в Kernel Mode — очень быстро, но баг драйвера роняет ОС; пример: Linux), Микроядро (в ядре только память и IPC, драйверы в User Mode — супернадёжно, но медленнее; QNX), Гибридное (компромисс; Windows NT, macOS XNU).", "a": "<table>\n            <thead>\n                <tr><th>Тип ядра</th><th>Устройство</th><th>Плюсы</th><th>Минусы</th><th>Примеры</th></tr>\n            </thead>\n            <tbody>\n                <tr><td><strong>Монолитное</strong></td><td>Все службы (память, ФС, сеть, драйверы) работают единым блоком в Kernel Mode</td><td>Максимальная скорость за счёт прямых вызовов функций</td><td>Сбой в одном драйвере может уронить всю систему</td><td>Классический UNIX, <strong>Linux</strong> (модульный монолит)</td></tr>\n                <tr><td><strong>Микроядро</strong></td><td>В Kernel Mode только минимум (память, IPC, базовый планировщик); драйверы и ФС вынесены в User Mode</td><td>Высокая отказоустойчивость: упавший драйвер просто перезапускается</td><td>Ниже скорость из-за постоянной пересылки сообщений (IPC)</td><td>MINIX 3, <strong>QNX</strong></td></tr>\n                <tr><td><strong>Гибридное</strong></td><td>Модульная структура как у микроядра, но драйверы и важные службы оставлены в Kernel Mode ради скорости</td><td>Баланс производительности и модульности</td><td>Ошибка драйвера в режиме ядра всё так же вызывает BSOD</td><td><strong>Windows NT</strong> (Windows 10/11), <strong>XNU</strong> (macOS)</td></tr>\n            </tbody>\n        </table>", "quiz": {"q": "Какая ключевая особенность отличает микроядерную архитектуру ОС?", "opts": ["В ядре вообще нет управления памятью", "Драйверы и файловые системы вынесены в пользовательский режим (User Mode)", "Она работает быстрее монолитного ядра в 10 раз", "Используется только в Windows 11"], "ans": 1, "exp": "В микроядре (например, QNX) падение драйвера в User Mode не вешает ядро — службу просто перезапускают."}}, {"num": 14, "block": "b3", "blockName": "Ядро и архитектура", "q": "Основные принципы проектирования современных операционных систем и их обоснование.", "tldr": "5 принципов проектирования ОС: 1) Модульность (независимые блоки), 2) Изоляция и минимум привилегий (безопасность), 3) Портируемость (код на C/Rust + слой HAL под разное железо), 4) Виртуализация ресурсов, 5) Стандарты (POSIX).", "a": "<ol>\n            <li><strong>Модульность:</strong> разделение ОС на независимые компоненты с чёткими интерфейсами, чтобы можно было обновлять драйверы или сетевой стек, не переписывая всю систему.</li>\n            <li><strong>Изоляция и принцип наименьших привилегий:</strong> процессы и пользователи получают только необходимый минимум прав и памяти — это локализует сбои и защищает от атак.</li>\n            <li><strong>Портируемость (переносимость):</strong> основной код ОС пишется на языках высокого уровня (C, C++, Rust), а аппаратно-зависимый код выделен в отдельный слой (HAL). Это позволяет запускать одну ОС на разных архитектурах (x86, ARM).</li>\n            <li><strong>Виртуализация ресурсов:</strong> создание для каждой программы иллюзии монопольного владения процессором и памятью.</li>\n            <li><strong>Стандартизация (например, POSIX):</strong> единые программные интерфейсы обеспечивают совместимость и перенос программ между разными версиями и семействами ОС.</li>\n        </ol>", "quiz": {"q": "Какой принцип позволяет перенести одну и ту же ОС (например, Linux) с процессоров x86 на смартфоны ARM?", "opts": ["Пакетная обработка", "Портируемость (отделение логики ОС на C от аппаратно-зависимого слоя)", "Отключение виртуальной памяти", "Использование только монолитного кода на ассемблере"], "ans": 1, "exp": "Портируемость достигается написанием ядра на языках высокого уровня и изоляцией кода под конкретный CPU."}}, {"num": 15, "block": "b3", "blockName": "Ядро и архитектура", "q": "Управление ресурсами компьютера: функции операционной системы и примеры их реализации.", "tldr": "ОС управляет 4 ресурсами: CPU (вытесняющее планирование по квантам времени), RAM (страничная виртуальная память и swap), Диском (ФС ext4/NTFS, кэш, права, LVM) и Вводом-выводом (очереди печати — спулинг, буферизация флешек).", "a": "<ul>\n            <li><strong>Процессорное время (CPU):</strong> распределение вычислительной мощности между задачами. <em>Пример:</em> вытесняющая многозадачность — планировщик (CFS/EEVDF в Linux) каждые несколько миллисекунд переключает ядра между задачами, чтобы интерфейс не зависал.</li>\n            <li><strong>Оперативная память (RAM):</strong> выделение, защита границ и освобождение памяти. <em>Пример:</em> страничная виртуальная память и механизм подкачки (<code>swap</code> / <code>zram</code>).</li>\n            <li><strong>Дисковое пространство:</strong> структурирование и защита данных на носителях. <em>Пример:</em> файловые системы (<code>ext4</code>, <code>NTFS</code>), кэширование чтения/записи в ОЗУ, логические тома (LVM) и разграничение прав (<code>chmod</code>).</li>\n            <li><strong>Устройства ввода-вывода (I/O):</strong> организация очередей и буферизации. <em>Пример:</em> спулинг печати (очередь документов на принтер) и кэш записи на USB-накопители.</li>\n        </ul>", "quiz": {"q": "Что такое спулинг (spooling) при управлении устройствами ввода-вывода?", "opts": ["Сжатие оперативной памяти", "Буферизация и выстраивание очереди заданий для медленного устройства (например, принтера)", "Форматирование жёсткого диска", "Переключение раскладки клавиатуры"], "ans": 1, "exp": "Спулинг складывает задания в буфер и отправляет их на принтер по очереди, не заставляя программы ждать."}}, {"num": 16, "block": "b3", "blockName": "Ядро и архитектура", "q": "Уровни абстракции в операционных системах: роль в упрощении взаимодействия программного обеспечения и аппаратуры.", "tldr": "Слои абстракции прячут сложное железо за простыми объектами. Снизу вверх: Железо → HAL и драйверы → Ядро (превращает такты в процессы, секторы в файлы, чипы в виртуальную память) → Системные вызовы (API) → Приложения.", "a": "<p><strong>Абстракция</strong> скрывает сложные физические детали работы оборудования за простыми программными сущностями. Архитектура строится послойно (снизу вверх):</p>\n        <ol>\n            <li><strong>Аппаратный уровень (Hardware):</strong> транзисторы, регистры процессора, секторы диска, контроллеры.</li>\n            <li><strong>Уровень HAL и драйверов:</strong> сглаживает отличия между конкретными моделями устройств разных производителей.</li>\n            <li><strong>Ядро ОС (Kernel):</strong> преобразует железо в абстракции — <em>процессы/потоки</em> вместо тактов CPU, <em>виртуальную память</em> вместо микросхем RAM, <em>файлы</em> вместо секторов диска.</li>\n            <li><strong>Системные вызовы и API (POSIX, Win32 API):</strong> стандартные функции вроде <code>open()</code>, <code>read()</code>, <code>write()</code>.</li>\n            <li><strong>Прикладной уровень (User Space):</strong> программы пользователя.</li>\n        </ol>\n        <p><strong>Роль:</strong> прикладному программисту не нужно знать модель SSD или сетевой карты пользователя — программа вызывает стандартную функцию ОС, а нижние слои сами выполняют нужные аппаратные команды.</p>", "quiz": {"q": "В какую программную абстракцию ядро ОС превращает физические секторы и кластеры жёсткого диска?", "opts": ["В сетевые сокеты", "В файлы и каталоги", "В регистры процессора", "В аппаратные прерывания"], "ans": 1, "exp": "Программе не нужно знать номера секторов на SSD — она работает с файлами и папками."}}, {"num": 17, "block": "b4", "blockName": "Процессы и потоки", "q": "Процесс и поток: определения, различия и взаимосвязь.", "tldr": "Процесс — запущенная программа со своей изолированной памятью и ресурсами («контейнер»). Поток (Thread) — единица выполнения кода внутри процесса («рабочий»). Потоки одного процесса делят общую память, но у каждого свой стек и регистры.", "a": "<p><strong>Процесс</strong> — это запущенный экземпляр программы со своим изолированным адресным пространством и системными ресурсами (PID, открытые файлы, сокеты). <strong>Поток (Thread)</strong> — это наименьшая единица выполнения инструкций внутри процесса.</p>\n        <p><strong>Взаимосвязь:</strong> процесс — это «контейнер» ресурсов, а поток — «исполнитель» кода внутри него. В каждом процессе есть минимум один главный поток, но их может быть много.</p>\n        <table>\n            <thead>\n                <tr><th>Параметр</th><th>Процесс</th><th>Поток (Thread)</th></tr>\n            </thead>\n            <tbody>\n                <tr><td><strong>Память</strong></td><td>Полностью изолирована от других процессов</td><td>Общая память (код, куча, глобальные переменные) в рамках одного процесса</td></tr>\n                <tr><td><strong>Создание и переключение</strong></td><td>Медленно и ресурсоёмко (новые таблицы страниц)</td><td>Быстро и дёшево (меняются только регистры и стек)</td></tr>\n                <tr><td><strong>Обмен данными</strong></td><td>Через механизмы ОС (IPC: каналы, сокеты, shared memory)</td><td>Напрямую через общие переменные в памяти</td></tr>\n                <tr><td><strong>Надёжность</strong></td><td>Падение одного процесса не затрагивает другие</td><td>Ошибка памяти в одном потоке роняет весь процесс</td></tr>\n            </tbody>\n        </table>", "quiz": {"q": "Что общего у всех потоков (threads), запущенных внутри одного процесса?", "opts": ["Собственный изолированный адресный блок, недоступный другим потокам процесса", "Общая память процесса (код, куча, глобальные переменные) и открытые файлы", "У них общий счётчик команд и общий стек вызовов", "Падение одного потока никогда не влияет на другие потоки этого процесса"], "ans": 1, "exp": "Потоки делят память и файлы процесса, но у каждого свой стек и регистры. Ошибка памяти в одном потоке роняет весь процесс."}}, {"num": 18, "block": "b4", "blockName": "Процессы и потоки", "q": "Поток: модель и преимущества по сравнению с процессами.", "tldr": "У каждого потока своё: счётчик команд (PC), регистры CPU, стек (Stack) и состояние. Плюсы перед процессами: мгновенное создание и переключение, быстрый обмен через общую память, реальная работа на нескольких ядрах CPU одновременно.", "a": "<p><strong>Модель потока:</strong> все потоки одного процесса совместно используют сегмент кода, данные (кучу) и дескрипторы открытых файлов, но каждый поток имеет собственный минимальный контекст для независимого выполнения:</p>\n        <ul>\n            <li><strong>счётчик команд (Program Counter)</strong> — адрес текущей инструкции;</li>\n            <li><strong>набор регистров процессора</strong>;</li>\n            <li><strong>собственный стек (Stack)</strong> — для хранения локальных переменных и цепочки вызовов функций;</li>\n            <li><strong>состояние выполнения</strong> (выполняется, готов, заблокирован).</li>\n        </ul>\n        <h4>Преимущества потоков перед процессами:</h4>\n        <ol>\n            <li><strong>Минимальные накладные расходы</strong> на создание, завершение и переключение контекста.</li>\n            <li><strong>Быстрый обмен информацией</strong> без участия ядра ОС через общую память процесса.</li>\n            <li><strong>Эффективное использование многоядерных процессоров:</strong> одно приложение может параллельно выполнять интерфейс, сетевые запросы и вычисления на разных ядрах.</li>\n        </ol>", "quiz": {"q": "Почему переключение между потоками одного процесса происходит намного быстрее, чем между разными процессами?", "opts": ["Потоки не используют процессор", "Не нужно менять адресное пространство и сбрасывать кэш таблиц страниц (TLB)", "Потоки выполняются только на видеокарте", "У потоков нет регистров"], "ans": 1, "exp": "Потоки живут в одной карте памяти процесса, поэтому диспетчер меняет только регистры и указатель стека."}}, {"num": 19, "block": "b4", "blockName": "Процессы и потоки", "q": "Состояния потока и переходы между ними: причины и механизмы.", "tldr": "5 состояний потока: New (создан) → Ready (ждёт ядро CPU в очереди) → Running (выполняется на CPU) → Blocked (ждёт диск/сеть/мьютекс) → Terminated (завершён). С CPU снимают либо по таймеру (вытеснение в Ready), либо при ожидании I/O (в Blocked).", "a": "<p>Жизненный цикл потока включает 5 основных состояний:</p>\n        <ol>\n            <li><strong>Новый (New):</strong> поток создаётся, выделяются его структуры в ядре.</li>\n            <li><strong>Готов к выполнению (Ready):</strong> все ресурсы готовы, поток стоит в очереди и ждёт свободное ядро CPU.</li>\n            <li><strong>Выполняется (Running):</strong> инструкции потока исполняются на процессоре.</li>\n            <li><strong>Ожидание / Блокировка (Blocked / Waiting):</strong> поток приостановлен, так как ждёт внешнее событие (чтение с диска, ответ по сети, освобождение мьютекса).</li>\n            <li><strong>Завершён (Terminated):</strong> выполнение окончено, ресурсы освобождаются.</li>\n        </ol>\n        <h4>Ключевые переходы и механизмы:</h4>\n        <ul>\n            <li><code>Running → Ready</code> (<strong>вытеснение</strong>): истёк квант времени по сигналу аппаратного таймера или появился более приоритетный поток.</li>\n            <li><code>Running → Blocked</code> (<strong>блокировка</strong>): поток вызвал операцию ввода-вывода или попытался захватить занятый ресурс; ядро снимает его с CPU.</li>\n            <li><code>Blocked → Ready</code> (<strong>пробуждение</strong>): устройство завершило работу и отправило процессору <strong>аппаратное прерывание (IRQ)</strong>; ядро возвращает поток в очередь готовых.</li>\n        </ul>", "quiz": {"q": "В какое состояние переходит выполняющийся поток (Running), если он запросил чтение файла с медленного диска?", "opts": ["Terminated (Завершён)", "Blocked / Waiting (Ожидание / Блокировка)", "New (Новый)", "Остаётся в Running и ждёт диск впустую"], "ans": 1, "exp": "Ядро переводит поток в Blocked и отдаёт CPU другим задачам, пока диск не пришлёт прерывание о готовности данных."}}, {"num": 20, "block": "b4", "blockName": "Процессы и потоки", "q": "Взаимодействие процессов: механизмы обмена данными и синхронизации.", "tldr": "Процессы изолированы, поэтому общаются через механизмы IPC: Каналы (Pipes, | в консоли), Разделяемая память (Shared Memory — самый быстрый способ), Очереди сообщений, Сокеты (сетевые и локальные) и Сигналы (Ctrl+C → SIGINT).", "a": "<p>Поскольку процессы изолированы в памяти, для обмена данными между ними ядро ОС предоставляет механизмы <strong>IPC (Inter-Process Communication)</strong>:</p>\n        <ul>\n            <li><strong>Каналы (Pipes):</strong> неименованные (<code>|</code> в командной строке, например <code>ps -ef | grep sshd</code> — только для родственных процессов) и именованные (FIFO-файлы — для любых процессов).</li>\n            <li><strong>Разделяемая память (Shared Memory):</strong> один участок физической ОЗУ подключается в адресное пространство нескольких процессов. Самый быстрый способ обмена, но требует синхронизации.</li>\n            <li><strong>Очереди сообщений (Message Queues):</strong> обмен структурированными сообщениями через буфер, управляемый ядром.</li>\n            <li><strong>Сокеты (Sockets):</strong> обмен данными между процессами как по сети (TCP/UDP), так и локально внутри одной машины (UNIX-сокеты).</li>\n            <li><strong>Сигналы (Signals):</strong> асинхронные уведомления о событиях (например, <code>SIGINT</code> по нажатию <code>Ctrl+C</code> или <code>SIGKILL</code>).</li>\n        </ul>", "quiz": {"q": "Какой механизм межпроцессного взаимодействия (IPC) является самым быстрым для передачи больших объёмов данных?", "opts": ["Сигналы (Signals)", "Разделяемая память (Shared Memory)", "Передача через текстовый файл на диске", "Приглашение командной строки PS1"], "ans": 1, "exp": "При Shared Memory процессы читают и пишут в один участок физической ОЗУ напрямую без копирования данных через ядро."}}, {"num": 21, "block": "b4", "blockName": "Процессы и потоки", "q": "Синхронизация процессов и потоков: необходимость и последствия её отсутствия.", "tldr": "Без синхронизации возникает гонка данных (Race Condition) — два потока одновременно меняют общую переменную и затирают результат друг друга. Ошибки синхронизации ведут к Deadlock (взаимная вечная блокировка) или Starvation (голодание потока).", "a": "<p><strong>Необходимость:</strong> планировщик переключает потоки в произвольный момент времени. Когда несколько потоков одновременно читают и изменяют общие данные, порядок их операций становится непредсказуемым.</p>\n        <h4>Последствия отсутствия или ошибок синхронизации:</h4>\n        <ul>\n            <li><strong>Состояние гонки (Race Condition):</strong> результат работы зависит от того, какой поток успел выполниться на микросекунду раньше (например, два потока одновременно считывают баланс 1000 ₽, прибавляют по 100 ₽ и записывают 1100 ₽ вместо 1200 ₽).</li>\n            <li><strong>Повреждение данных и сбои:</strong> один поток читает структуру в момент её перезаписи другим потоком, что вызывает аварийное завершение программы.</li>\n            <li><strong>Взаимная блокировка (Deadlock):</strong> поток А держит ресурс 1 и ждёт ресурс 2, а поток Б держит ресурс 2 и ждёт ресурс 1 — оба зависают навсегда.</li>\n            <li><strong>Голодание (Starvation):</strong> низкоприоритетный поток бесконечно откладывается и не получает доступ к ресурсу.</li>\n        </ul>", "quiz": {"q": "Что такое взаимная блокировка (Deadlock)?", "opts": ["Ситуация, когда поток А ждёт ресурс у потока Б, а поток Б ждёт ресурс у потока А — оба висят вечно", "Когда процессор перегревается и сбрасывает частоты", "Когда заканчивается место на диске C:", "Когда пользователь трижды ввёл неверный пароль"], "ans": 0, "exp": "Deadlock — циклическое ожидание ресурсов двумя или более потоками, из которого они не могут выйти сами."}}, {"num": 22, "block": "b4", "blockName": "Процессы и потоки", "q": "Критическая секция и блокирующие переменные: роль в корректной работе параллельных потоков.", "tldr": "Критическая секция — кусок кода, работающий с общими данными (внутри может быть только 1 поток). Защищается через атомарные инструкции (CAS), Спинлок (крутится в цикле), Мьютекс (усыпляет ждущий поток) и Семафор (счётчик разрешений для N потоков).", "a": "<p><strong>Критическая секция</strong> — участок кода, в котором поток обращается к общим разделяемыми ресурсам (переменной, файлу, БД). Главный принцип — <strong>взаимное исключение (Mutual Exclusion)</strong>: одновременно в критической секции может находиться только один поток.</p>\n        <h4>Блокирующие переменные и примитивы синхронизации:</h4>\n        <ul>\n            <li><strong>Атомарные блокирующие переменные:</strong> обычная переменная-флаг не защищает от гонок при переключении потоков между проверкой и записью, поэтому применяются неделимые инструкции процессора (например, <em>CAS — Compare-And-Swap</em>).</li>\n            <li><strong>Спинлок (Spinlock):</strong> поток проверяет блокировку в активном цикле, не уступая процессор (эффективен только для сверхкоротких ожиданий в ядре).</li>\n            <li><strong>Мьютекс (Mutex):</strong> объект владения (<code>lock</code> / <code>unlock</code>). Если мьютекс занят, ядро усыпляет второй поток без траты ресурсов CPU и будит его после освобождения.</li>\n            <li><strong>Семафор (Semaphore):</strong> счётчик разрешений. Позволяет ограничить количество потоков, одновременно работающих с ресурсом (при счётчике = 1 работает аналогично мьютексу).</li>\n        </ul>", "quiz": {"q": "Чем мьютекс (Mutex) отличается от спинлока (Spinlock) при ожидании занятого ресурса?", "opts": ["Мьютекс усыпляет поток через ядро ОС (не тратя CPU), а спинлок крутится в активном цикле", "Мьютекс работает только в браузере", "Спинлок позволяет зайти в критическую секцию сразу 100 потокам", "Ничем не отличаются"], "ans": 0, "exp": "Спинлок жжёт такты CPU в цикле (выгоден только на наносекунды в ядре), а мьютекс усыпляет поток до освобождения."}}, {"num": 23, "block": "b5", "blockName": "Память и ФС", "q": "Абстрактная память: связь с виртуальной памятью и управлением ресурсами операционной системы.", "tldr": "Абстрактная память — иллюзия непрерывного массива байтов от 0 до максимума для каждого процесса. Реализуется через виртуальную память: она изолирует процессы друг от друга, склеивает разрозненные куски RAM и позволяет выгружать лишнее на диск.", "a": "<p><strong>Абстрактная память</strong> (логическое адресное пространство) — это единая непрерывная модель памяти (от адреса <code>0</code> до максимума), которую ОС предоставляет каждому процессу вместо прямого доступа к физическим ячейкам ОЗУ.</p>\n        <h4>Связь с виртуальной памятью и управлением ресурсами:</h4>\n        <p><strong>Виртуальная память</strong> — это механизм реализации абстрактной памяти. Благодаря ей ядро ОС эффективно управляет ограниченной физической RAM:</p>\n        <ul>\n            <li><strong>Изоляция:</strong> одинаковые виртуальные адреса в разных программах отображаются на разные физические адреса ОЗУ — процессы не могут повредить друг друга.</li>\n            <li><strong>Устранение фрагментации:</strong> разрозненные свободные области физической памяти объединяются для программы в единое непрерывное пространство.</li>\n            <li><strong>Экономия ОЗУ:</strong> в физической памяти держатся только активно используемые участки программы, а неиспользуемые выгружаются на диск.</li>\n        </ul>", "quiz": {"q": "Что происходит, если два разных процесса обращаются к одному и тому же виртуальному адресу 0x1000?", "opts": ["Они перезаписывают данные друг друга", "Благодаря виртуальной памяти адрес 0x1000 у каждого процесса ведёт в разные физические ячейки ОЗУ", "Система выдаёт синий экран смерти", "Второй процесс автоматически закрывается"], "ans": 1, "exp": "У каждого процесса своя таблица страниц, поэтому одинаковые виртуальные адреса изолированы в физической RAM."}}, {"num": 24, "block": "b5", "blockName": "Память и ФС", "q": "Виртуальная память: принципы работы, подкачка, страничная организация и отображение адресов.", "tldr": "Виртуальная память делится на страницы (Pages, обычно 4 КБ), а RAM — на кадры (Frames). Блок MMU в процессоре переводит адреса по таблице страниц с помощью кэша TLB. Если страницы нет в RAM → прерывание Page Fault и подгрузка с диска (swap).", "a": "<ul>\n            <li><strong>Страничная организация:</strong> виртуальная память делится на блоки фиксированного размера (обычно <strong>4 КБ</strong>) — <em>страницы (Pages)</em>, а физическая ОЗУ — на такие же <em>страничные кадры (Frames)</em>.</li>\n            <li><strong>Отображение адресов:</strong> для каждого процесса ядро хранит <strong>таблицу страниц (Page Table)</strong>, связывающую виртуальные страницы с физическими кадрами ОЗУ.</li>\n            <li><strong>Аппаратная трансляция (MMU и TLB):</strong> блок <strong>MMU</strong> в процессоре переводит виртуальные адреса в физические, используя сверхбыстрый кэш последних переводов <strong>TLB</strong>.</li>\n            <li><strong>Подкачка и страничный сбой (Page Fault):</strong> если нужной страницы нет в ОЗУ, MMU генерирует прерывание <em>Page Fault</em>. Ядро загружает страницу с диска из области подкачки (<code>swap</code>) в свободный кадр ОЗУ, обновляет таблицу страниц и продолжает работу программы.</li>\n        </ul>", "quiz": {"q": "Какой аппаратный блок процессора переводит виртуальные адреса в физические?", "opts": ["ALU (Арифметико-логическое устройство)", "MMU (Memory Management Unit)", "BIOS", "SATA-контроллер"], "ans": 1, "exp": "MMU (блок управления памятью) с помощью кэша TLB и таблицы страниц транслирует виртуальные адреса в физические."}}, {"num": 25, "block": "b5", "blockName": "Память и ФС", "q": "Файловая система: структура, элементы и принципы хранения данных.", "tldr": "Структура раздела (на примере ext4): 1) Загрузочный блок, 2) Суперблок (паспорт ФС), 3) Битовые карты (свободные блоки и inode), 4) Таблица inode (метаданные файла: права, владелец, размер, адреса блоков — без имени!), 5) Блоки данных. Журналирование спасает от сбоев питания.", "a": "<p><strong>Файловая система (ФС)</strong> — способ организации, хранения, именования и доступа к данным на накопителе.</p>\n        <h4>Основные элементы структуры (на примере Linux <code>ext4</code>):</h4>\n        <ol>\n            <li><strong>Загрузочный блок (Boot Block):</strong> начальные секторы раздела для загрузчика ОС.</li>\n            <li><strong>Суперблок (Superblock):</strong> метаданные всей ФС (тип, размер блока, число блоков и индексных дескрипторов, свободное место); дублируется для надёжности.</li>\n            <li><strong>Битовые карты (Bitmaps):</strong> карты занятости блоков данных и структур <code>inode</code>.</li>\n            <li><strong>Таблица индексных дескрипторов (Inode Table):</strong> каждый файл имеет уникальный <code>inode</code>, где хранятся права доступа, владелец, размер, даты и ссылки на блоки данных (само имя файла хранится в каталоге).</li>\n            <li><strong>Блоки данных (Data Blocks):</strong> область непосредственного хранения содержимого файлов и каталогов.</li>\n        </ol>\n        <p><strong>Принципы хранения:</strong> выделение места блоками (кластерами) и <strong>журналирование</strong> (предварительная запись изменений в журнал для защиты от повреждения ФС при сбое питания).</p>", "quiz": {"q": "Где в файловой системе Linux (ext4) хранится ИМЯ файла?", "opts": ["Внутри структуры inode этого файла", "В файле-каталоге (таблице соответствия «имя файла → номер inode»)", "В загрузочном секторе MBR", "В оперативной памяти видеокарты"], "ans": 1, "exp": "В inode хранятся права, размер, владелец и ссылки на блоки, а имя файла связывается с номером inode внутри каталога."}}, {"num": 26, "block": "b5", "blockName": "Память и ФС", "q": "Откачка и подкачка: влияние на производительность и использование ОЗУ.", "tldr": "Откачка (Swap-out) — сброс старых страниц из ОЗУ на диск (swap / pagefile.sys), когда кончается RAM. Подкачка (Swap-in) — возврат их в ОЗУ. Если RAM совсем мало и диск непрерывно гоняет страницы туда-сюда — начинается пробуксовка (Thrashing) и жёсткие тормоза.", "a": "<ul>\n            <li><strong>Откачка (Swap-out / Page-out):</strong> выгрузка давно неиспользуемых страниц памяти из ОЗУ в область подкачки на диске (раздел/файл <code>swap</code> в Linux, <code>pagefile.sys</code> в Windows) при нехватке оперативной памяти.</li>\n            <li><strong>Подкачка (Swap-in / Page-in):</strong> обратное чтение выгруженных страниц с диска в ОЗУ при обращении к ним программы.</li>\n        </ul>\n        <h4>Влияние на систему:</h4>\n        <ul>\n            <li><strong>Польза для ОЗУ:</strong> позволяет запускать больше приложений, чем вмещает физическая память, освобождает ОЗУ под дисковый кэш и предотвращает аварийное завершение программ при пиковой нагрузке.</li>\n            <li><strong>Влияние на скорость:</strong> диск (даже SSD) на порядки медленнее ОЗУ. При острой нехватке RAM начинается постоянная перекачка страниц туда-обратно — <strong>пробуксовка (Thrashing)</strong>, из-за чего система резко тормозит. В современных Linux для ускорения используют <code>zram</code> (сжатие страниц прямо в ОЗУ).</li>\n        </ul>", "quiz": {"q": "Что такое «пробуксовка» (Thrashing) при работе виртуальной памяти?", "opts": ["Ускорение работы SSD за счёт кэширования", "Резкое падение производительности, когда ОС почти всё время тратит на непрерывную перекачку страниц между ОЗУ и диском", "Полное отключение файла подкачки", "Очистка кэша процессора L1"], "ans": 1, "exp": "При нехватке RAM система входит в режим Thrashing: программы почти не выполняются, а диск загружен на 100%."}}, {"num": 27, "block": "b4", "blockName": "Процессы и потоки", "q": "Диспетчеризация в операционных системах: роль в выполнении задач.", "tldr": "Планировщик выбирает, кто пойдёт на CPU, а Диспетчер (Dispatcher) физически переключает контекст: сохраняет регистры и стек старого потока, загружает регистры и таблицу страниц нового, переводит CPU в User Mode. Время переключения — латентность диспетчеризации.", "a": "<p><strong>Диспетчеризация</strong> — это механизм непосредственного переключения процессора с одного потока на другой. Если <em>планировщик</em> выбирает, кто будет работать следующим, то <em>диспетчер (Dispatcher)</em> физически выполняет передачу управления.</p>\n        <h4>Действия диспетчера при переключении контекста (Context Switch):</h4>\n        <ol>\n            <li>Сохраняет контекст текущего потока (регистры CPU, счётчик команд, указатель стека) в блок управления процессом/потоком (PCB/TCB).</li>\n            <li>Загружает в регистры процессора сохранённый контекст и таблицу страниц памяти нового потока.</li>\n            <li>Переключает процессор из режима ядра (Kernel Mode) в пользовательский режим (User Mode).</li>\n            <li>Передаёт управление на инструкцию, с которой новый поток должен продолжить работу.</li>\n        </ol>\n        <p><strong>Роль:</strong> обеспечивает многозадачность. Важнейшая характеристика — <strong>латентность диспетчеризации</strong> (время переключения): чем она меньше, тем выше полезная производительность системы.</p>", "quiz": {"q": "В чём разница между планировщиком (Scheduler) и диспетчером (Dispatcher)?", "opts": ["Планировщик выбирает следующий поток из очереди, а диспетчер физически переключает контекст CPU на него", "Планировщик работает только в Windows, а диспетчер — в Linux", "Диспетчер управляет только жёсткими дисками", "Разницы нет, это синонимы"], "ans": 0, "exp": "Планировщик принимает решение, а диспетчер выполняет механику переключения регистров и карт памяти."}}, {"num": 28, "block": "b4", "blockName": "Процессы и потоки", "q": "Планирование в операционных системах: алгоритмы и механизмы планирования процессов и потоков.", "tldr": "Режимы: невытесняющий и вытесняющий (по таймеру). Алгоритмы: FIFO (очередь, есть «эффект конвоя»), SJF (сначала короткие), Round Robin (всем равный квант времени по кругу), Приоритеты + старение (aging против голодания), CFS/EEVDF (справедливый планировщик Linux).", "a": "<p><strong>Два режима планирования:</strong> <em>невытесняющее</em> (поток сам отдаёт CPU при завершении или вводе-выводе) и <em>вытесняющее</em> (ОС принудительно прерывает поток по таймеру по истечении кванта времени).</p>\n        <h4>Основные алгоритмы планирования:</h4>\n        <ul>\n            <li><strong>FIFO / FCFS (первым пришёл — первым обслужен):</strong> простая очередь; минус — «эффект конвоя», когда одна долгая задача тормозит все быстрые.</li>\n            <li><strong>SJF / SRTF (кратчайшая задача первой):</strong> минимизирует среднее время ожидания, но долгие задачи могут страдать от «голодания».</li>\n            <li><strong>Round Robin (карусель):</strong> каждому потоку выдаётся равный короткий квант времени (10–20 мс); не успевшие отправляются в конец очереди.</li>\n            <li><strong>Приоритетное планирование и многоуровневые очереди (MLFQ):</strong> интерактивные задачи получают высокий приоритет; для защиты от голодания фоновых задач применяется «старение» (aging — постепенное повышение приоритета ожидающих).</li>\n            <li><strong>CFS / EEVDF (планировщик Linux):</strong> справедливо распределяет время CPU пропорционально весу задач, отслеживая виртуальное время выполнения каждого потока.</li>\n        </ul>", "quiz": {"q": "Как в приоритетном планировании решают проблему «голодания» (Starvation) низкоприоритетных задач?", "opts": ["Просто удаляют эти процессы из памяти", "Механизмом «старения» (Aging) — постепенным повышением приоритета процесса, пока он долго ждёт в очереди", "Отключают аппаратный таймер процессора", "Переводят их в режим ядра"], "ans": 1, "exp": "Благодаря Aging даже задача с самым низким приоритетом рано или поздно доберётся до процессора."}}, {"num": 29, "block": "b5", "blockName": "Память и ФС", "q": "Иерархия памяти: уровни, характеристики и влияние на производительность и работу операционной системы.", "tldr": "Пирамида памяти (от быстрой и маленькой к огромной и медленной): Регистры CPU (<1 нс) → Кэш L1–L3 (1–15 нс) → RAM (50–100 нс) → SSD/HDD (мкс–мс) → Сетевые хранилища. Работает за счёт принципа локальности; ОС использует свободную RAM как дисковый кэш.", "a": "<table>\n            <thead>\n                <tr><th>Уровень (сверху вниз)</th><th>Объём</th><th>Скорость доступа</th><th>Энергозависимость</th><th>Управление</th></tr>\n            </thead>\n            <tbody>\n                <tr><td><strong>1. Регистры CPU</strong></td><td>Сотни байт</td><td>&lt; 1 нс (1 такт)</td><td>Да</td><td>Процессор / компилятор</td></tr>\n                <tr><td><strong>2. Кэш CPU (L1–L3)</strong></td><td>Десятки КБ – десятки МБ</td><td>1 – 15 нс</td><td>Да</td><td>Аппаратно контроллером CPU</td></tr>\n                <tr><td><strong>3. Оперативная память (RAM)</strong></td><td>8 – 128+ ГБ</td><td>50 – 100 нс</td><td>Да</td><td>Ядро ОС</td></tr>\n                <tr><td><strong>4. Накопители (SSD / HDD)</strong></td><td>Сотни ГБ – ТБ</td><td>~50 мкс (SSD) / ~10 мс (HDD)</td><td>Нет</td><td>ОС (ФС и swap)</td></tr>\n                <tr><td><strong>5. Сетевые / внешние хранилища</strong></td><td>Десятки ТБ+</td><td>Десятки – сотни мс</td><td>Нет</td><td>ОС и сетевые службы</td></tr>\n            </tbody>\n        </table>\n        <p><strong>Влияние на работу ОС:</strong> иерархия эффективна благодаря <em>принципу локальности</em> (программы часто обращаются к тем же или соседним данным). ОС использует свободную ОЗУ как дисковый кэш, многократно ускоряя повторное открытие файлов и программ.</p>", "quiz": {"q": "Какой уровень памяти в компьютере обладает самым малым временем доступа (< 1 нс)?", "opts": ["Оперативная память DDR5", "Регистры процессора", "Кэш третьего уровня (L3)", "Твердотельный накопитель NVMe SSD"], "ans": 1, "exp": "Регистры находятся прямо внутри вычислительных ядер CPU и работают на скорости такта процессора."}}, {"num": 30, "block": "b5", "blockName": "Память и ФС", "q": "Типы адресации и преобразование виртуальных адресов в физические: аппаратные и программные механизмы.", "tldr": "Физический адрес — реальная ячейка RAM; виртуальный — адрес внутри процесса (делится на номер страницы VPN + смещение Offset). Аппаратно MMU ищет VPN в кэше TLB или в таблице страниц (регистр CR3) и подставляет номер физического кадра PFN + Offset.", "a": "<ul>\n            <li><strong>Физическая адресация:</strong> реальные номера ячеек в микросхемах ОЗУ (используются ядром и контроллерами при прямом доступе к памяти — DMA).</li>\n            <li><strong>Виртуальная (логическая) адресация:</strong> адреса внутри изолированного пространства процесса, которыми оперируют программы.</li>\n        </ul>\n        <h4>Механизм преобразования (аппаратный + программный):</h4>\n        <ol>\n            <li>Виртуальный адрес делится на <strong>номер виртуальной страницы (VPN)</strong> и <strong>смещение внутри страницы (Offset)</strong>.</li>\n            <li><strong>Аппаратный уровень (MMU + TLB):</strong> блок <strong>MMU</strong> ищет VPN в кэше трансляции <strong>TLB</strong>. При промахе (<em>TLB Miss</em>) MMU аппаратно считывает многоуровневую таблицу страниц из ОЗУ (адрес её корня лежит в регистре <code>CR3</code>), получает <strong>номер физического кадра (PFN)</strong> и объединяет его со смещением <code>Offset</code>.</li>\n            <li><strong>Программный уровень (ядро ОС):</strong> ядро создаёт и обновляет таблицы страниц, переключает регистр <code>CR3</code> при смене процесса и обрабатывает прерывания <em>Page Fault</em>, подгружая страницы с диска.</li>\n        </ol>", "quiz": {"q": "Для чего нужен буфер ассоциативной трансляции TLB внутри процессора?", "opts": ["Для хранения паролей пользователей", "Для кэширования недавних переводов виртуальных страниц в физические, чтобы не лезть в таблицу страниц в ОЗУ", "Для ускорения записи файлов на USB-флешку", "Для охлаждения процессора"], "ans": 1, "exp": "TLB — сверхбыстрый кэш внутри MMU. При TLB Hit физический адрес находится за доли наносекунды."}}, {"num": 31, "block": "b5", "blockName": "Память и ФС", "q": "Файловая система: функции, типы файлов и особенности реализации в различных операционных системах.", "tldr": "Типы файлов в Linux: обычные (-), каталоги (d), ссылки (l — жёсткие и символьные), устройства (b — блочные диски, c — символьные терминалы), каналы (p) и сокеты (s). Отличия ОС: Linux (корень /, регистрозависимость, ext4/XFS), Windows (буквы C:\\, без регистра, NTFS/MFT), macOS (APFS).", "a": "<p><strong>Функции ФС:</strong> иерархическая организация и поиск файлов, учёт свободного места, хранение метаданных, контроль прав доступа и обеспечение целостности данных при сбоях.</p>\n        <h4>Типы файлов (на примере Linux/UNIX):</h4>\n        <ul>\n            <li><strong>Обычные файлы (<code>-</code>):</strong> документы, программы, медиафайлы, архивы.</li>\n            <li><strong>Каталоги (<code>d</code>):</strong> папки со списком имён файлов и их номеров <code>inode</code>.</li>\n            <li><strong>Ссылки (<code>l</code>):</strong> символьные (ярлыки по пути) и жёсткие (дополнительные имена для одного <code>inode</code>).</li>\n            <li><strong>Файлы устройств (<code>b</code> — блочные, <code>c</code> — символьные):</strong> диски (<code>/dev/sda</code>), терминалы, <code>/dev/null</code>.</li>\n            <li><strong>Каналы (<code>p</code> — FIFO) и сокеты (<code>s</code>):</strong> интерфейсы межпроцессного обмена.</li>\n        </ul>\n        <h4>Особенности в разных ОС:</h4>\n        <ul>\n            <li><strong>Linux (<code>ext4</code>, <code>XFS</code>, <code>Btrfs</code>):</strong> единое дерево от корня <code>/</code>, диски монтируются в каталоги, имена <strong>регистрозависимы</strong>, права по модели <code>rwx</code> и ACL.</li>\n            <li><strong>Windows (<code>NTFS</code>, <code>exFAT</code>):</strong> отдельные буквы дисков (<code>C:\\</code>), имена <strong>регистронезависимы</strong>, метаданные хранятся в таблице MFT, развитые списки ACL и шифрование EFS.</li>\n            <li><strong>macOS (<code>APFS</code>):</strong> оптимизирована под SSD, мгновенное клонирование файлов (Copy-on-Write), снимки (snapshots) и нативное шифрование.</li>\n        </ul>", "quiz": {"q": "Чем жёсткая ссылка (hard link) в Linux отличается от символьной (symlink)?", "opts": ["Жёсткая ссылка указывает напрямую на тот же номер inode, а символьная хранит текстовый путь к файлу", "Жёсткая ссылка работает только на флешках FAT32", "Символьная ссылка занимает столько же места на диске, сколько сам видеофайл", "Жёсткую ссылку нельзя удалить"], "ans": 0, "exp": "Если удалить исходный файл, жёсткая ссылка продолжит работать (пока жив inode), а символьная «сломается»."}}];
+
+(function() {
+    document.body.classList.add('js-enabled');
+    document.getElementById('app').classList.add('js-enabled');
+    document.querySelectorAll('.js-flex').forEach(function(el) { el.style.display = 'flex'; });
+
+    var STORAGE_KEY = 'osis_learned_v3';
+
+    function loadLearned() {
+        var arr = [];
+        try {
+            var hm = location.hash.match(/learned=([0-9,]+)/);
+            if (hm && hm[1]) arr = hm[1].split(',').map(Number).filter(Boolean);
+        } catch (e) {}
+        if (!arr.length) {
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) arr = JSON.parse(raw);
+            } catch (e) {}
+        }
+        if (!arr.length) {
+            try {
+                if (window.name && window.name.indexOf('osis:') === 0) {
+                    arr = JSON.parse(window.name.slice(5));
+                }
+            } catch (e) {}
+        }
+        return new Set(arr);
+    }
+
+    var learned = loadLearned();
+    var currentFilter = 'unlearned';
+    var currentView = 'trainer';
+
+    function saveLearned() {
+        var arr = Array.from(learned).sort(function(a, b) { return a - b; });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+        try { window.name = 'osis:' + JSON.stringify(arr); } catch (e) {}
+        try {
+            if (arr.length) history.replaceState(null, '', '#learned=' + arr.join(','));
+            else history.replaceState(null, '', location.pathname + location.search);
+        } catch (e) {}
+        updateProgress();
+        syncListCheckboxes();
+    }
+
+    function updateProgress() {
+        var pct = Math.round((learned.size / DATA.length) * 100);
+        document.getElementById('progressText').textContent = learned.size + ' из ' + DATA.length + ' (' + pct + '%)';
+        document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function getFilteredItems() {
+        return DATA.filter(function(item) {
+            var isL = learned.has(item.num);
+            if (currentFilter === 'unlearned') return !isL;
+            if (currentFilter === 'learned') return isL;
+            if (currentFilter === 'all') return true;
+            return item.block === currentFilter;
+        });
+    }
+
+    /* === MODE TABS === */
+    document.querySelectorAll('.mode-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.mode-tab').forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            currentView = tab.getAttribute('data-view');
+            document.querySelectorAll('.view-section').forEach(function(sec) { sec.classList.remove('active'); });
+            document.getElementById('view-' + currentView).classList.add('active');
+            if (currentView === 'trainer') rebuildDeck(false);
+            if (currentView === 'quiz') rebuildQuiz();
+            if (currentView === 'list') applyListFilters();
+        });
+    });
+
+    /* === TOPIC FILTERS === */
+    document.querySelectorAll('.filter-pill').forEach(function(pill) {
+        pill.addEventListener('click', function() {
+            document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+            pill.classList.add('active');
+            currentFilter = pill.getAttribute('data-filter');
+            rebuildDeck(false);
+            rebuildQuiz();
+            applyListFilters();
+        });
+    });
+
+    /* === 1. FLASHCARDS TRAINER === */
+    var deck = [];
+    var deckIdx = 0;
+
+    function rebuildDeck(shuffle) {
+        deck = getFilteredItems().slice();
+        if (shuffle) {
+            for (var i = deck.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+            }
+        }
+        deckIdx = 0;
+        renderFlashcard();
+    }
+
+    function renderFlashcard() {
+        var box = document.getElementById('trainerBox');
+        var empty = document.getElementById('trainerEmpty');
+        if (!deck.length) {
+            box.style.display = 'none';
+            empty.style.display = 'block';
+            return;
+        }
+        box.style.display = 'block';
+        empty.style.display = 'none';
+        if (deckIdx >= deck.length) deckIdx = 0;
+        if (deckIdx < 0) deckIdx = deck.length - 1;
+
+        var item = deck[deckIdx];
+        var fc = document.getElementById('flashcard');
+        fc.classList.remove('flipped');
+        document.getElementById('fcFullText').classList.remove('open');
+        document.getElementById('fcFullToggle').textContent = 'Показать подробный ответ ▼';
+
+        document.getElementById('fcCounter').textContent = 'Карточка ' + (deckIdx + 1) + ' из ' + deck.length;
+        var isL = learned.has(item.num);
+        var st = document.getElementById('fcStatus');
+        st.textContent = isL ? '✓ Выучен' : 'На изучении';
+        st.style.color = isL ? 'var(--green)' : 'var(--amber)';
+
+        document.getElementById('fcBadge').textContent = 'Вопрос №' + item.num + ' • ' + item.blockName;
+        document.getElementById('fcQuestion').textContent = item.q;
+        document.getElementById('fcTldr').textContent = item.tldr;
+        document.getElementById('fcFullText').innerHTML = item.a;
+    }
+
+    document.getElementById('flashcard').addEventListener('click', function(e) {
+        if (e.target.closest('#fcFullToggle')) return;
+        this.classList.toggle('flipped');
+    });
+
+    document.getElementById('fcFullToggle').addEventListener('click', function(e) {
+        e.stopPropagation();
+        var ft = document.getElementById('fcFullText');
+        var isOpen = ft.classList.toggle('open');
+        this.textContent = isOpen ? 'Скрыть подробный ответ ▲' : 'Показать подробный ответ ▼';
+    });
+
+    document.getElementById('btnAgain').addEventListener('click', function() {
+        if (!deck.length) return;
+        var current = deck[deckIdx];
+        learned.delete(current.num);
+        saveLearned();
+        // Put card 3 positions later in deck for spaced repetition
+        deck.splice(deckIdx, 1);
+        var insertAt = Math.min(deckIdx + 3, deck.length);
+        deck.splice(insertAt, 0, current);
+        renderFlashcard();
+    });
+
+    document.getElementById('btnKnow').addEventListener('click', function() {
+        if (!deck.length) return;
+        var current = deck[deckIdx];
+        learned.add(current.num);
+        saveLearned();
+        if (currentFilter === 'unlearned') {
+            deck.splice(deckIdx, 1);
+        } else {
+            deckIdx++;
+        }
+        renderFlashcard();
+    });
+
+    document.getElementById('btnPrevCard').addEventListener('click', function() {
+        deckIdx--;
+        renderFlashcard();
+    });
+    document.getElementById('btnNextCard').addEventListener('click', function() {
+        deckIdx++;
+        renderFlashcard();
+    });
+    document.getElementById('btnShuffleCard').addEventListener('click', function() {
+        rebuildDeck(true);
+    });
+
+    /* === 2. BLITZ QUIZ === */
+    var qzDeck = [];
+    var qzIdx = 0;
+    var qzScore = 0;
+    var qzAnswered = false;
+
+    function rebuildQuiz() {
+        qzDeck = getFilteredItems().slice();
+        for (var i = qzDeck.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = qzDeck[i]; qzDeck[i] = qzDeck[j]; qzDeck[j] = tmp;
+        }
+        qzIdx = 0;
+        qzScore = 0;
+        renderQuiz();
+    }
+
+    function renderQuiz() {
+        var box = document.getElementById('quizBox');
+        var empty = document.getElementById('quizEmpty');
+        if (!qzDeck.length) {
+            box.style.display = 'none';
+            empty.style.display = 'block';
+            return;
+        }
+        box.style.display = 'block';
+        empty.style.display = 'none';
+        if (qzIdx >= qzDeck.length) qzIdx = 0;
+
+        qzAnswered = false;
+        var item = qzDeck[qzIdx];
+        var qz = item.quiz;
+
+        document.getElementById('qzCounter').textContent = 'Тест ' + (qzIdx + 1) + ' из ' + qzDeck.length;
+        document.getElementById('qzScore').textContent = 'Верно: ' + qzScore;
+        document.getElementById('qzTopic').textContent = 'По вопросу №' + item.num + ' • ' + item.blockName;
+        document.getElementById('qzQuestion').textContent = qz.q;
+
+        var expEl = document.getElementById('qzExp');
+        expEl.classList.remove('show');
+        expEl.textContent = '';
+        var nextBtn = document.getElementById('qzNext');
+        nextBtn.classList.remove('show');
+
+        var optsEl = document.getElementById('qzOptions');
+        optsEl.innerHTML = '';
+        qz.opts.forEach(function(optText, idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = optText;
+            btn.addEventListener('click', function() {
+                if (qzAnswered) return;
+                qzAnswered = true;
+                var allBtns = optsEl.querySelectorAll('.quiz-opt');
+                allBtns[qz.ans].classList.add('correct');
+                if (idx === qz.ans) {
+                    qzScore++;
+                    document.getElementById('qzScore').textContent = 'Верно: ' + qzScore;
+                    learned.add(item.num);
+                    saveLearned();
+                    expEl.innerHTML = '✅ <strong>Верно!</strong> Вопрос №' + item.num + ' отмечен как выученный. ' + qz.exp;
+                } else {
+                    btn.classList.add('wrong');
+                    expEl.innerHTML = '❌ <strong>Ошибка.</strong> ' + qz.exp;
+                }
+                expEl.classList.add('show');
+                nextBtn.classList.add('show');
+            });
+            optsEl.appendChild(btn);
+        });
+    }
+
+    document.getElementById('qzNext').addEventListener('click', function() {
+        qzIdx++;
+        renderQuiz();
+    });
+
+    /* === 3. FULL LIST === */
+    var listCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var searchInput = document.getElementById('searchInput');
+    var listEmpty = document.getElementById('listEmpty');
+    var allExpanded = false;
+
+    function syncListCheckboxes() {
+        listCards.forEach(function(card) {
+            var num = Number(card.getAttribute('data-num'));
+            var cb = card.querySelector('.learn-cb');
+            var isL = learned.has(num);
+            cb.checked = isL;
+            card.classList.toggle('learned', isL);
+        });
+    }
+
+    listCards.forEach(function(card) {
+        var num = Number(card.getAttribute('data-num'));
+        var cb = card.querySelector('.learn-cb');
+        cb.addEventListener('change', function() {
+            if (cb.checked) learned.add(num);
+            else learned.delete(num);
+            saveLearned();
+            applyListFilters();
+        });
+    });
+
+    function applyListFilters() {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        listCards.forEach(function(card) {
+            var num = Number(card.getAttribute('data-num'));
+            var block = card.getAttribute('data-block');
+            var isL = learned.has(num);
+            var ok = true;
+            if (currentFilter === 'unlearned' && isL) ok = false;
+            else if (currentFilter === 'learned' && !isL) ok = false;
+            else if (currentFilter !== 'all' && currentFilter !== 'unlearned' && currentFilter !== 'learned' && block !== currentFilter) ok = false;
+
+            if (ok && q && card.textContent.toLowerCase().indexOf(q) === -1) ok = false;
+            card.classList.toggle('hidden', !ok);
+            var det = card.querySelector('details');
+            if (ok && q) det.setAttribute('open', '');
+            if (ok) visible++;
+        });
+        listEmpty.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', applyListFilters);
+
+    document.getElementById('toggleAllBtn').addEventListener('click', function(e) {
+        allExpanded = !allExpanded;
+        e.target.textContent = allExpanded ? 'Свернуть все ответы' : 'Развернуть все ответы';
+        listCards.forEach(function(c) {
+            var det = c.querySelector('details');
+            if (allExpanded) det.setAttribute('open', '');
+            else det.removeAttribute('open');
+        });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        learned.clear();
+        saveLearned();
+        rebuildDeck(false);
+        rebuildQuiz();
+        applyListFilters();
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', function(e) {
+        var isLight = document.body.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            document.body.removeAttribute('data-theme');
+            e.target.textContent = 'Светлая';
+        } else {
+            document.body.setAttribute('data-theme', 'light');
+            e.target.textContent = 'Тёмная';
+        }
+    });
+
+    /* Init */
+    updateProgress();
+    syncListCheckboxes();
+    rebuildDeck(false);
+    rebuildQuiz();
+    applyListFilters();
+})();
+</script>
+</body>
+</html>
